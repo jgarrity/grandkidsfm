@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="56 84 400 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#36c2b4"/>
+      <stop offset="1" stop-color="#1f8f86"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8e9aa3"/>
+      <stop offset=".3" stop-color="#ffffff"/>
+      <stop offset=".55" stop-color="#c7d0d6"/>
+      <stop offset="1" stop-color="#7d8891"/>
+    </linearGradient>
+    <linearGradient id="dome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eafcff"/>
+      <stop offset="1" stop-color="#9fe3e8"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b3201e"/>
+      <stop offset=".5" stop-color="#e2382f"/>
+      <stop offset="1" stop-color="#b3201e"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- starbursts -->
+  <g fill="#fff6d8" opacity=".9">
+    <path d="M70 92 l6 18 18 6 -18 6 -6 18 -6 -18 -18 -6 18 -6z"/>
+    <path d="M444 150 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5z"/>
+  </g>
+  <!-- cabinet: chrome frame -->
+  <path d="M108 470 V200 Q108 104 256 104 Q404 104 404 200 V470 Z" fill="url(#chrome)"/>
+  <!-- red body -->
+  <path d="M126 462 V206 Q126 124 256 124 Q386 124 386 206 V462 Z" fill="url(#body)"/>
+  <!-- glass dome -->
+  <path d="M146 246 V208 Q146 144 256 144 Q366 144 366 208 V246 Z" fill="url(#dome)"/>
+  <!-- record seen through dome -->
+  <ellipse cx="256" cy="214" rx="72" ry="26" fill="#1a1a1a"/>
+  <ellipse cx="256" cy="214" rx="48" ry="17" fill="none" stroke="#3b3b3b" stroke-width="4"/>
+  <ellipse cx="256" cy="214" rx="18" ry="7" fill="#ffd23f"/>
+  <path d="M170 186 Q200 158 250 156" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+  <!-- chrome band -->
+  <rect x="126" y="246" width="260" height="14" fill="url(#chrome)"/>
+  <!-- title strips -->
+  <rect x="150" y="272" width="212" height="58" rx="6" fill="#fff6d8"/>
+  <g stroke="#e2382f" stroke-width="5">
+    <line x1="164" y1="288" x2="250" y2="288"/><line x1="262" y1="288" x2="348" y2="288"/>
+    <line x1="164" y1="301" x2="250" y2="301"/><line x1="262" y1="301" x2="348" y2="301"/>
+    <line x1="164" y1="314" x2="250" y2="314"/><line x1="262" y1="314" x2="348" y2="314"/>
+  </g>
+  <!-- push buttons -->
+  <g fill="#fff6d8" stroke="#7d8891" stroke-width="3">
+    <rect x="152" y="342" width="30" height="20" rx="5"/><rect x="194" y="342" width="30" height="20" rx="5"/>
+    <rect x="236" y="342" width="40" height="20" rx="5" fill="#ffd23f"/>
+    <rect x="288" y="342" width="30" height="20" rx="5"/><rect x="330" y="342" width="30" height="20" rx="5"/>
+  </g>
+  <!-- speaker grille: chrome horizontal bars -->
+  <rect x="150" y="376" width="212" height="76" rx="8" fill="#5a0f0e"/>
+  <g stroke="#dfe6ea" stroke-width="8" stroke-linecap="round">
+    <line x1="166" y1="392" x2="346" y2="392"/>
+    <line x1="166" y1="414" x2="346" y2="414"/>
+    <line x1="166" y1="436" x2="346" y2="436"/>
+  </g>
+  <!-- base -->
+  <rect x="96" y="466" width="320" height="20" rx="6" fill="url(#chrome)"/>
+</svg>
