@@ -1,7 +1,6 @@
 {
   "site": {
     "name": "Grandkids FM",
-    "family": "Garrity",
     "welcome": "Good evening, Mom and Dad",
     "tagline": "Jack, Stella and Tommy, on the radio whenever you like. Every concert, recital, song and poem, from kindergarten to now. Just tune in and let it play.",
     "contact": "Jim and Megan",
@@ -1233,7 +1232,7 @@
     {
       "id": "story-grandma-helen",
       "title": "Grandma Helen",
-      "teller": "Uncle Jim Garrity",
+      "teller": "Uncle Jim",
       "file": "media/stories/uncle-jim-grandma-helen.mp3",
       "seconds": 93,
       "note": "Uncle Jim remembers Grandma Helen.",
@@ -1242,7 +1241,7 @@
     {
       "id": "story-graduation-helen",
       "title": "Graduation, and Helen's passing",
-      "teller": "Uncle Jim Garrity",
+      "teller": "Uncle Jim",
       "file": "media/stories/uncle-jim-graduation-and-helen.mp3",
       "seconds": 201,
       "note": "Uncle Jim on his graduation, and the time Helen passed.",
@@ -1250,17 +1249,17 @@
     },
     {
       "id": "story-korean-riots",
-      "title": "The Korean riots, and Ed Garrity",
-      "teller": "Uncle Jim Garrity",
-      "file": "media/stories/uncle-jim-korean-riots-and-ed-garrity.mp3",
+      "title": "The Korean riots, and a story about Ed",
+      "teller": "Uncle Jim",
+      "file": "media/stories/uncle-jim-korean-riots.mp3",
       "seconds": 315,
-      "note": "Uncle Jim's stories from the Korean riots, and about Ed Garrity.",
+      "note": "Uncle Jim remembers the Korean riots, and tells a story about Ed.",
       "cover": "media/cover-steeple.jpg"
     },
     {
       "id": "story-woodstock",
       "title": "The Woodstock concert",
-      "teller": "Uncle Jim Garrity",
+      "teller": "Uncle Jim",
       "file": "media/stories/uncle-jim-woodstock.mp3",
       "seconds": 63,
       "note": "Uncle Jim on the Woodstock concert.",
