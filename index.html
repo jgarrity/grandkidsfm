@@ -228,12 +228,14 @@ const ART = [{src: new URL('cover.png', location.href).href, sizes:'512x512', ty
 let D, kidMap = {}, stations = [], station = 0, queue = [], qi = -1, qLabel = 'Everyone', storyMode = false, sleepAt = 0, seeking = false, lastSave = 0;
 const pos = store.get('pos', {}), heard = store.get('heard', {});
 
-const whoOf = p => p.teller || p.kids.map(k => kidMap[k]?.name).filter(Boolean).join(' & ') || 'The family';
+const andJoin = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' & ' + a[a.length - 1];
+const whoOf = p => p.teller || andJoin(p.kids.map(k => kidMap[k]?.name).filter(Boolean)) || 'The family';
+const mainKids = p => p.kids.filter(k => kidMap[k] && !kidMap[k].guest);
 const when = (p, o) => p.date ? fd(p.date, o) : 'Family story';
 const typeLabel = id => id === 'story' ? 'Family story' : (D.types.find(t => t.id === id)?.label.replace(/s$/,'') || '');
-const initials = p => p.type === 'story' ? 'Story' : (p.kids.length ? p.kids.map(k => (kidMap[k]?.name || '?').split(/[ &]+/).map(w => w[0]).join('')).join('+') : '♪');
+const initials = p => p.type === 'story' ? 'Story' : (mainKids(p).length ? mainKids(p).map(k => (kidMap[k]?.name || '?').split(/[ &]+/).map(w => w[0]).join('')).join('+') : '♪');
 const artOf = (p, cls = '') => {
-  const cs = p.type === 'story' ? ['#8a6a3a','#3a2a18'] : p.kids.map(k => kidMap[k]?.color).filter(Boolean);
+  const cs = p.type === 'story' ? ['#8a6a3a','#3a2a18'] : mainKids(p).map(k => kidMap[k]?.color).filter(Boolean);
   const a = cs[0] || '#c8382e', b = cs[1] || '#2a0d09';
   const img = p.cover ? `;--img:url('${esc(p.cover)}')` : '';
   return `<span class="art ${p.cover ? 'ph ' : ''}${cls}" style="--a:${esc(a)};--b:${esc(b)}${img}"><b>${esc(initials(p))}</b><i>${esc(p.type === 'story' ? p.teller : (p.date ? pd(p.date).getFullYear() + ' · ' : '') + typeLabel(p.type))}</i></span>`;
@@ -252,7 +254,7 @@ async function init(){
   $('welcome').textContent = (h >= 21 || h < 5) ? `Still up, ${who}?` : (h < 12 ? 'Good morning, ' : h < 17 ? 'Good afternoon, ' : 'Good evening, ') + who;
   const recent = p => (new Date() - pd(p.date)) / 864e5 < 365;
   stations = [{label:'Everyone', sub:'everyone, newest first', list:() => D.performances}]
-    .concat(D.kids.map(k => ({label:k.name, color:k.color, sub:k.name + ', newest first', list:() => byPerson(k.id)})))
+    .concat(D.kids.filter(k => !k.guest).map(k => ({label:k.name, color:k.color, sub:k.name + ', newest first', list:() => byPerson(k.id)})))
     .concat([{label:'Just added', sub:'the past year', list:() => D.performances.filter(recent)},
              {label:'Way back', sub:'from the very beginning', list:() => [...D.performances].reverse()}]);
   $('ticks').innerHTML = stations.map(() => '<span></span>').join('');
@@ -265,7 +267,7 @@ function renderMega(){
   const card = (href, name, color, list, count) => `<div class="mp" style="--c:${esc(color)}">
     <a class="who" href="${href}">${esc(name)} <span>${count} ›</span></a>
     <details><summary>Pick a recording ▾</summary><ol>${list.map(p => `<li><button type="button" data-play="${esc(p.id)}" data-from="${esc(href)}">${esc(p.title)}<span>${p.date ? pd(p.date).getFullYear() : fmt(p.seconds)}</span></button></li>`).join('')}</ol></details></div>`;
-  $('megaGrid').innerHTML = D.kids.filter(k => byPerson(k.id).length).map(k => { const l = byPerson(k.id); return card('#p-' + k.id, k.name, k.color, l, l.length + (l.length === 1 ? ' recording' : ' recordings')); }).join('')
+  $('megaGrid').innerHTML = D.kids.filter(k => !k.guest && byPerson(k.id).length).map(k => { const l = byPerson(k.id); return card('#p-' + k.id, k.name, k.color, l, l.length + (l.length === 1 ? ' recording' : ' recordings')); }).join('')
     + (D.stories.length ? card('#stories', 'Family stories', '#8a6a3a', D.stories, D.stories.length + ' stories') : '');
 }
 

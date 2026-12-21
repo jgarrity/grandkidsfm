@@ -57,6 +57,24 @@
       "instrument": "",
       "color": "#4a5f8a",
       "photo": ""
+    },
+    {
+      "id": "whitner",
+      "name": "Whitner",
+      "guest": true,
+      "color": "#6b7d74"
+    },
+    {
+      "id": "ada",
+      "name": "Ada",
+      "guest": true,
+      "color": "#6b7d74"
+    },
+    {
+      "id": "jimmy",
+      "name": "Jimmy",
+      "guest": true,
+      "color": "#3f6e3a"
     }
   ],
   "types": [
@@ -138,15 +156,17 @@
       "title": "Freeman High Winter Concert",
       "kids": [
         "jack",
-        "stella"
+        "stella",
+        "whitner",
+        "ada"
       ],
       "type": "concert",
       "date": "2026-12-12",
-      "grade": "Jack and Stella's school",
+      "grade": "Jack, Stella, Whitner & Ada",
       "place": "Freeman High School",
       "media": "audio",
       "file": "media/2026-freeman-winter-concert.mp3",
-      "note": "The whole holiday concert, twelve pieces, ending with Sleigh Ride and its horse whinny. Concert date and who's playing in each piece are still to confirm.",
+      "note": "The whole holiday concert, twelve pieces, ending with Sleigh Ride and its horse whinny. Jack, Stella and Whitner in the band; Ada plays in the strings pieces.",
       "sharedBy": "Jim, from the family's Google Drive",
       "moments": [
         {
@@ -220,14 +240,16 @@
     {
       "id": "choir-2026",
       "title": "School Choir Concert",
-      "kids": [],
+      "kids": [
+        "stella"
+      ],
       "type": "concert",
       "date": "2026-12-11",
-      "grade": "Who's singing: to confirm",
+      "grade": "Stella",
       "place": "School choir concert",
       "media": "audio",
       "file": "media/school-choir-concert.mp3",
-      "note": "Six songs, from Carol of the Bells to Last Christmas. Date, school and singers are still to confirm.",
+      "note": "Stella's choir concert: six songs, from Carol of the Bells to Last Christmas.",
       "sharedBy": "Jim, from the family's Google Drive",
       "moments": [
         {
@@ -260,14 +282,18 @@
     {
       "id": "marching-2026",
       "title": "Marching Band 2026",
-      "kids": [],
+      "kids": [
+        "jack",
+        "stella",
+        "whitner"
+      ],
       "type": "concert",
       "date": "2026-10-15",
-      "grade": "Fall 2026 season",
+      "grade": "Jack, Stella & Whitner",
       "place": "On the field",
       "media": "audio",
       "file": "media/2026-marching-band.mp3",
-      "note": "Two pieces from this fall's marching season. Exact date and who's marching are still to confirm.",
+      "note": "Two pieces from this fall's marching season, with Jack, Stella and Whitner.",
       "sharedBy": "Jim, from the family's Google Drive",
       "moments": [
         {
@@ -466,14 +492,18 @@
     {
       "id": "holiday-dec12-2024",
       "title": "Holiday Concert, December 12, 2024",
-      "kids": [],
+      "kids": [
+        "jack",
+        "stella",
+        "whitner"
+      ],
       "type": "concert",
       "date": "2024-12-12",
-      "grade": "Who's performing: to confirm",
+      "grade": "Jack, Stella & Whitner",
       "place": "To confirm",
       "media": "audio",
       "file": "media/2024-holiday-concert-dec12.mp3",
-      "note": "Snow Angels and Saints Hallelujah, recorded about an hour after Tommy's Orff concert. Who's performing is still to confirm.",
+      "note": "Snow Angels and Saints Hallelujah, with Jack, Stella and Whitner. Recorded about an hour after Tommy's Orff concert.",
       "sharedBy": "Jim, from the family's Google Drive",
       "moments": [
         {
@@ -490,14 +520,16 @@
     {
       "id": "recorder-2025",
       "title": "Recorder Concert",
-      "kids": [],
+      "kids": [
+        "tommy"
+      ],
       "type": "concert",
       "date": "2025-05-22",
-      "grade": "Who's playing: to confirm",
+      "grade": "Tommy",
       "place": "School recorder concert",
       "media": "audio",
       "file": "media/2025-recorder-concert.mp3",
-      "note": "Four recorder numbers from Thursday evening, May 22, 2025, ending with Call Me Maybe.",
+      "note": "Tommy's recorder concert, Thursday evening, May 22, 2025, ending with Call Me Maybe.",
       "sharedBy": "Jim, from the family's Google Drive",
       "moments": [
         {
@@ -766,14 +798,17 @@
     {
       "id": "every-morning-2023",
       "title": "Every Morning",
-      "kids": [],
+      "kids": [
+        "jimmy",
+        "stella"
+      ],
       "type": "home",
       "date": "2023-01-09",
-      "grade": "Who's playing: to confirm",
+      "grade": "Jimmy & Stella",
       "place": "At home",
       "media": "audio",
       "file": "media/every-morning-2023.mp3",
-      "note": "January 2023. Who's playing is still to confirm.",
+      "note": "Jimmy and Stella, January 2023.",
       "sharedBy": "Jim, from the family's Google Drive",
       "moments": [],
       "cover": "media/cover-keys.jpg"
@@ -781,14 +816,16 @@
     {
       "id": "love-me-not-2023",
       "title": "Love Me, Love Me Not",
-      "kids": [],
+      "kids": [
+        "stella"
+      ],
       "type": "home",
       "date": "2023-03-28",
-      "grade": "Who's playing: to confirm",
+      "grade": "Stella",
       "place": "At home",
       "media": "audio",
       "file": "media/love-me-not-2023.mp3",
-      "note": "March 2023. Who's playing is still to confirm.",
+      "note": "Stella, March 2023.",
       "sharedBy": "Jim, from the family's Google Drive",
       "moments": [],
       "cover": "media/cover-daffodils.jpg"
@@ -796,14 +833,16 @@
     {
       "id": "every-time-2023",
       "title": "Every Time (Never Wanna Look Away)",
-      "kids": [],
+      "kids": [
+        "stella"
+      ],
       "type": "home",
       "date": "2023-04-18",
-      "grade": "Who's playing: to confirm",
+      "grade": "Stella",
       "place": "At home",
       "media": "audio",
       "file": "media/every-time-2023.mp3",
-      "note": "April 2023. Who's playing is still to confirm.",
+      "note": "Stella, April 2023.",
       "sharedBy": "Jim, from the family's Google Drive",
       "moments": [],
       "cover": "media/cover-keys.jpg"
