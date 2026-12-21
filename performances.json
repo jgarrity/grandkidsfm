@@ -851,17 +851,17 @@
     },
     {
       "id": "choral-concert-2023",
-      "title": "Spring Choral Concert, April 2023",
+      "title": "All County Chorus, April 2023",
       "kids": [
-        "tommy"
+        "stella"
       ],
       "type": "concert",
       "date": "2023-04-27",
-      "grade": "Tommy",
-      "place": "Choral concert",
+      "grade": "Stella",
+      "place": "All County Chorus",
       "media": "audio",
       "file": "media/choral-concert-2023.mp3",
-      "note": "Tommy's spring choral concert: five songs from Thursday evening, April 27, 2023.",
+      "note": "Stella with the All County Chorus: five songs from Thursday evening, April 27, 2023.",
       "sharedBy": "Jim, from the family's Google Drive",
       "moments": [
         {
