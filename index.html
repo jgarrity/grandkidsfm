@@ -66,7 +66,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .hero{padding:clamp(24px,4vw,56px) max(4vw,14px);background:radial-gradient(90% 80% at 70% 40%,color-mix(in srgb,var(--butter) 22%,var(--bg)) 0%,var(--bg) 60%,var(--wall) 100%);min-height:calc(100dvh - 69px - 90px);display:grid;align-items:center}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,60px);align-items:center;width:100%}
 .hero h1{font-size:clamp(40px,6vw,76px)}
-.hi{font-weight:700;color:var(--red);margin:0 0 10px;font-size:18px}
+.hi{font-weight:700;color:var(--red);margin:0 0 10px;font-size:clamp(14px,4.8vw,18px);white-space:nowrap}
 .radio{position:relative;background:linear-gradient(160deg,#dc4a3e,var(--red) 45%,var(--red2));border-radius:38px 38px 26px 26px;padding:clamp(18px,3vw,30px);box-shadow:0 34px 60px rgba(60,20,10,.35),inset 0 2px 0 rgba(255,255,255,.35),inset 0 -6px 0 rgba(0,0,0,.18)}
 .radio::after{content:"";position:absolute;left:12%;right:12%;bottom:-14px;height:16px;border-radius:0 0 12px 12px;background:#5e1610;z-index:-1}
 .face{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(14px,2.4vw,24px);align-items:stretch}
@@ -102,7 +102,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 <main id="vRadio" class="hero">
   <div class="wrap">
     <div>
-      <p class="hi" id="hi">The radio station for Grandmama and Grand</p>
+      <p class="hi" id="hi">Radio for Grandmama &amp; Grandpapa</p>
       <h1 id="welcome">Good evening, Mom and Dad</h1>
       <ul class="stations" id="stations" aria-label="Stations"></ul>
       <div class="sleep"><label for="sleepSel">Turn off after</label>
@@ -243,7 +243,7 @@ async function init(){
   D.performances.sort((a,b) => b.date.localeCompare(a.date));
   D.stories = (D.stories || []).map(s => ({...s, kids:[], type:'story', moments:[], date:'', grade:s.teller, place:'Family story', sharedBy:s.sharedBy || 'Jim'}));
   const h = new Date().getHours(), S = D.site;
-  $('hi').textContent = 'The radio station for ' + S.listener;
+  $('hi').textContent = 'Radio for ' + S.listener.replace(' and ', ' & ');
   const who = S.welcome.replace(/^Good \w+,\s*/, '');
   $('welcome').textContent = (h >= 21 || h < 5) ? `Still up, ${who}?` : (h < 12 ? 'Good morning, ' : h < 17 ? 'Good afternoon, ' : 'Good evening, ') + who;
   const recent = p => (new Date() - pd(p.date)) / 864e5 < 365;
