@@ -115,9 +115,6 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .st i{width:14px;height:14px;border-radius:50%;background:var(--c,var(--soft))}
 .st[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
 .sleep{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;font-size:16px;color:var(--soft)}
-.multi{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
-.pickrow{margin-top:14px}
-.multi input{width:22px;height:22px;accent-color:var(--red);margin:0}
 .sleep select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 @media(max-width:860px){.hero{min-height:0}.hero .wrap{grid-template-columns:1fr}.radio{order:-1}}
 @media(max-width:480px){.face{grid-template-columns:1fr}.grille{min-height:0;padding:14px 0}.grille i{width:26%}.np b{font-size:18px}}
@@ -128,7 +125,6 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
       <p class="hi" id="hi">Radio for Grandmama &amp; Grandpapa</p>
       <h1 id="welcome">Good evening, Mom and Dad</h1>
       <ul class="stations" id="stations" aria-label="Stations"></ul>
-      <div class="pickrow"><label class="multi"><input type="checkbox" id="multiChk"> Pick more than one</label></div>
       <div class="sleep"><label for="sleepSel">Turn off after</label>
         <select id="sleepSel"><option value="0">Keep playing</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option><option value="end">This recording ends</option></select>
         <span id="sleepNote"></span></div>
@@ -400,7 +396,7 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-play],[data-st],[data-t],[data-person]');
   if (!t) return;
   if (t.dataset.play) { $('mega').hidden = true; $('browseBtn').setAttribute('aria-expanded','false'); closeFind(); return playFrom(t.dataset.play, t.dataset.from, t.dataset.at ? +t.dataset.at : null); }
-  if (t.dataset.st) { const i = +t.dataset.st; return (($('multiChk').checked || e.ctrlKey || e.metaKey) && stations[i].pid) ? togglePick(i) : tune(i); }
+  if (t.dataset.st) { const i = +t.dataset.st; return stations[i].pid ? togglePick(i) : tune(i); }
   if (t.dataset.person) { setQueue(byPerson(t.dataset.person), kidMap[t.dataset.person].name); load(0); return openNow(); }
   if (t.dataset.t) { media.currentTime = +t.dataset.t; if (media.paused) media.play().catch(()=>{}); }
 });
