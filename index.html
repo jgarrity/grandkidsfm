@@ -234,7 +234,8 @@ async function init(){
   D.stories = (D.stories || []).map(s => ({...s, kids:[], type:'story', moments:[], date:'', grade:s.teller, place:'Family story', sharedBy:s.sharedBy || 'Jim'}));
   const h = new Date().getHours(), S = D.site;
   $('hi').textContent = 'The radio station for ' + S.listener;
-  $('welcome').textContent = S.welcome.replace(/^Good \w+/, h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening');
+  const who = S.welcome.replace(/^Good \w+,\s*/, '');
+  $('welcome').textContent = (h >= 21 || h < 5) ? `Still up, ${who}?` : (h < 12 ? 'Good morning, ' : h < 17 ? 'Good afternoon, ' : 'Good evening, ') + who;
   const recent = p => (new Date() - pd(p.date)) / 864e5 < 365;
   stations = [{label:'Everyone', sub:'everyone, newest first', list:() => D.performances}]
     .concat(D.kids.map(k => ({label:k.name, color:k.color, sub:k.name + ', newest first', list:() => byPerson(k.id)})))
