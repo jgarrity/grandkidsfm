@@ -54,16 +54,33 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .mp ol{list-style:none;margin:0;padding:0}
 .mp ol button{width:100%;text-align:left;border:0;background:none;padding:8px 0;border-top:1px solid var(--line);font-size:16px;display:flex;justify-content:space-between;gap:10px}
 .mp ol button span{color:var(--soft);white-space:nowrap}
-@media(max-width:520px){.mark{font-size:23px}.nb{padding:0 14px;font-size:16px}.mega{top:65px;max-height:calc(100dvh - 65px)}}
+.nb.ic{width:48px;padding:0;justify-content:center}
+.find{position:fixed;left:0;right:0;top:69px;z-index:39;max-height:calc(100dvh - 69px);overflow:auto;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(0,0,0,.18);padding:16px max(4vw,14px) 28px}
+.find .wrap{max-width:760px;margin:0 auto}
+.fbox{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--red);border-radius:16px;padding:0 14px}
+.fbox svg{flex:none;color:var(--soft)}
+.fbox input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:20px;padding:14px 0;color:var(--ink);outline:none}
+.fbox button{border:0;background:none;font-size:16px;font-weight:700;color:var(--soft);padding:8px 4px;min-height:44px}
+.fbox input::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
+.fhint{color:var(--soft);font-size:16px;margin:14px 2px 0}
+.fres{list-style:none;margin:8px 0 0;padding:0}
+.fres button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 2px;color:var(--ink)}
+.fres b{display:block;font-size:19px;line-height:1.25}
+.fres small{display:block;font-size:15px;color:var(--soft);margin-top:2px}
+.fres i{font-style:normal;min-width:48px;height:48px;border-radius:99px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:17px}
+@media(max-width:520px){.mark{font-size:23px}.nb{padding:0 14px;font-size:16px}.mega,.find{top:65px;max-height:calc(100dvh - 65px)}}
+@media(max-width:410px){.mark{font-size:20px}.navbtns{gap:6px}.nb{padding:0 11px}.nb.ic{width:44px;padding:0}}
 </style>
 <nav class="nav">
   <a class="mark" href="#radio">Grandkids FM</a>
   <div class="navbtns">
     <a class="nb" href="#radio" id="navRadio">Radio</a>
     <button class="nb" id="browseBtn" type="button" aria-expanded="false" aria-controls="mega">Browse ▾</button>
+    <button class="nb ic" id="findBtn" type="button" aria-expanded="false" aria-controls="find" aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
   </div>
 </nav>
 <div class="mega" id="mega" hidden><div class="wrap" id="megaGrid"></div></div>
+<div class="find" id="find" hidden><div class="wrap"><label class="fbox"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="findIn" type="search" placeholder="Find a song, a name or a year" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search recordings"><button id="findClear" type="button" hidden>Clear</button></label><p class="fhint" id="findHint">Try “Sleigh Ride”, “Stella” or “2023”.</p><ul class="fres" id="findRes"></ul></div></div>
 
 <style>
 .hero{padding:clamp(24px,4vw,56px) max(4vw,14px);background:radial-gradient(90% 80% at 70% 40%,color-mix(in srgb,var(--butter) 22%,var(--bg)) 0%,var(--bg) 60%,var(--wall) 100%);min-height:calc(100dvh - 69px - 90px);display:grid;align-items:center}
@@ -273,7 +290,7 @@ function renderMega(){
 
 function route(){
   const h = location.hash.slice(1);
-  $('browseBtn').setAttribute('aria-expanded', 'false'); $('mega').hidden = true;
+  $('browseBtn').setAttribute('aria-expanded', 'false'); $('mega').hidden = true; closeFind();
   const isRadio = !h || h === 'radio';
   $('vRadio').hidden = !isRadio; $('vPage').hidden = isRadio;
   $('navRadio').classList.toggle('cur', isRadio);
@@ -378,13 +395,56 @@ function closeNow(){ $('now').hidden = true; document.body.style.overflow = ''; 
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-play],[data-st],[data-t],[data-person]');
   if (!t) return;
-  if (t.dataset.play) { $('mega').hidden = true; $('browseBtn').setAttribute('aria-expanded','false'); return playFrom(t.dataset.play, t.dataset.from); }
+  if (t.dataset.play) { $('mega').hidden = true; $('browseBtn').setAttribute('aria-expanded','false'); closeFind(); return playFrom(t.dataset.play, t.dataset.from, t.dataset.at ? +t.dataset.at : null); }
   if (t.dataset.st) return tune(+t.dataset.st);
   if (t.dataset.person) { setQueue(byPerson(t.dataset.person), kidMap[t.dataset.person].name); load(0); return openNow(); }
   if (t.dataset.t) { media.currentTime = +t.dataset.t; if (media.paused) media.play().catch(()=>{}); }
 });
-$('browseBtn').addEventListener('click', () => { const open = $('mega').hidden; $('mega').hidden = !open; $('browseBtn').setAttribute('aria-expanded', String(open)); });
+$('browseBtn').addEventListener('click', () => { closeFind(); const open = $('mega').hidden; $('mega').hidden = !open; $('browseBtn').setAttribute('aria-expanded', String(open)); });
 document.addEventListener('click', e => { if (!$('mega').hidden && !e.target.closest('#mega,#browseBtn')) { $('mega').hidden = true; $('browseBtn').setAttribute('aria-expanded','false'); } });
+/* ---- search ---- */
+const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
+function near(a, b){ // edit distance <= limit, small strings
+  const lim = a.length >= 7 ? 2 : 1;
+  if (Math.abs(a.length - b.length) > lim) return false;
+  let prev = Array.from({length: b.length + 1}, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]; let best = i;
+    for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j-1] + 1, prev[j-1] + (a[i-1] === b[j-1] ? 0 : 1)); best = Math.min(best, cur[j]); }
+    if (best > lim) return false; prev = cur;
+  }
+  return prev[b.length] <= lim;
+}
+const tokOk = (tok, hay, words) => hay.includes(tok) || (tok.length >= 4 && /^[a-z]+$/.test(tok) && words.some(w => near(tok, w.slice(0, tok.length)) || near(tok, w)));
+let findIdx = null;
+function buildFind(){
+  findIdx = [];
+  const add = (p, from, label, at, sub, rank) => { const meta = norm([label, p.title, whoOf(p), p.date ? pd(p.date).getFullYear() : '', typeLabel(p.type), p.place, p.grade].join(' ')); findIdx.push({p, from, label, at, sub, rank, title: norm(label), hay: meta, words: meta.split(' ')}); };
+  D.performances.forEach(p => {
+    const yr = p.date ? pd(p.date).getFullYear() : '';
+    add(p, '', p.title, null, [whoOf(p), yr].filter(Boolean).join(' · '), 1);
+    if (p.moments.length > 1) p.moments.forEach(m => add(p, '', m.label, m.t, 'in ' + p.title + ' · ' + [whoOf(p), yr].filter(Boolean).join(' · '), 0));
+  });
+  D.stories.forEach(p => add(p, '#stories', p.title, null, 'Family story · told by ' + p.teller, 1));
+}
+function runFind(){
+  const q = norm($('findIn').value); $('findClear').hidden = !q;
+  if (!q) { $('findRes').innerHTML = ''; $('findHint').textContent = 'Try “Sleigh Ride”, “Stella” or “2023”.'; return; }
+  if (!findIdx) buildFind();
+  const toks = q.split(' ');
+  const hits = findIdx.filter(r => toks.every(t => tokOk(t, r.hay, r.words)))
+    .map(r => ({r, s: (r.title.includes(q) ? 0 : toks.every(t => r.title.includes(t)) ? 1 : toks.every(t => tokOk(t, r.title, r.title.split(' '))) ? 2 : 3) * 2 + r.rank}))
+    .sort((a, b) => a.s - b.s || (b.r.p.date || '').localeCompare(a.r.p.date || '')).slice(0, 40);
+  $('findHint').textContent = hits.length ? (hits.length === 40 ? 'Top 40 matches' : hits.length + (hits.length === 1 ? ' match' : ' matches')) : 'Nothing found. Try a different word.';
+  $('findRes').innerHTML = hits.map(({r}) => `<li><button type="button" data-play="${esc(r.p.id)}" data-from="${esc(r.from)}"${r.at != null ? ` data-at="${r.at}"` : ''}><span><b>${esc(r.label)}</b><small>${esc(r.sub)}${r.at != null ? ' · starts at ' + fmt(r.at) : ''}</small></span><i aria-hidden="true">▶</i></button></li>`).join('');
+}
+function openFind(){ $('mega').hidden = true; $('browseBtn').setAttribute('aria-expanded','false'); $('find').hidden = false; $('findBtn').setAttribute('aria-expanded','true'); $('findIn').focus(); $('findIn').select(); }
+function closeFind(){ const f = $('find'); if (!f || f.hidden) return; f.hidden = true; $('findBtn').setAttribute('aria-expanded','false'); $('findIn').blur(); }
+$('findBtn').addEventListener('click', () => $('find').hidden ? openFind() : closeFind());
+$('findIn').addEventListener('input', runFind);
+$('findIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('findIn').blur(); } });
+$('findClear').addEventListener('click', () => { $('findIn').value = ''; runFind(); $('findIn').focus(); });
+document.addEventListener('click', e => { if (!$('find').hidden && !e.target.closest('#find,#findBtn')) closeFind(); });
 window.addEventListener('hashchange', route);
 $('npBtn').addEventListener('click', () => qi < 0 ? toggle() : openNow());
 $('pOpen').addEventListener('click', openNow);
@@ -398,7 +458,7 @@ if (canCast) { try { media.remote.watchAvailability(a => $('speakBtn').hidden = 
 if (canAir) media.addEventListener('webkitplaybacktargetavailabilitychanged', e => $('speakBtn').hidden = e.availability !== 'available');
 $('speakBtn').addEventListener('click', () => { try { canAir ? media.webkitShowPlaybackTargetPicker() : media.remote.prompt().catch(()=>{}); } catch(e){} });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { if (!$('now').hidden) closeNow(); else { $('mega').hidden = true; $('browseBtn').setAttribute('aria-expanded','false'); } }
+  if (e.key === 'Escape') { if (!$('now').hidden) closeNow(); else if (!$('find').hidden) closeFind(); else { $('mega').hidden = true; $('browseBtn').setAttribute('aria-expanded','false'); } }
   if (e.code === 'Space' && qi >= 0 && !e.target.closest('button,input,select,a,summary')) { e.preventDefault(); toggle(); }
 });
 $('sleepSel').addEventListener('change', e => {
