@@ -136,6 +136,9 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:520px){.rec{grid-template-columns:52px minmax(0,1fr) auto;gap:10px}.rp{padding:0;width:52px}.rp b{display:none}}
 .art{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:linear-gradient(145deg,var(--a),var(--b));color:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .art::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 80% 120%,rgba(255,255,255,.14) 0 2px,transparent 2px 9px)}
+.art.ph{background:#222 var(--img) center/cover no-repeat}
+.art.ph::before{background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,0) 50%)}
+.art.ph b{display:none}
 .art b{position:relative;font-family:"DM Serif Display",serif;font-weight:400;font-size:28px;letter-spacing:.02em}
 .art i{position:absolute;left:8%;right:8%;bottom:7%;font-style:normal;font-size:12px;font-weight:700;text-align:center;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
@@ -221,7 +224,8 @@ const initials = p => p.type === 'story' ? 'Story' : (p.kids.length ? p.kids.map
 const artOf = (p, cls = '') => {
   const cs = p.type === 'story' ? ['#8a6a3a','#3a2a18'] : p.kids.map(k => kidMap[k]?.color).filter(Boolean);
   const a = cs[0] || '#c8382e', b = cs[1] || '#2a0d09';
-  return `<span class="art ${cls}" style="--a:${esc(a)};--b:${esc(b)}"><b>${esc(initials(p))}</b><i>${esc(p.type === 'story' ? p.teller : (p.date ? pd(p.date).getFullYear() + ' · ' : '') + typeLabel(p.type))}</i></span>`;
+  const img = p.cover ? `;--img:url('${esc(p.cover)}')` : '';
+  return `<span class="art ${p.cover ? 'ph ' : ''}${cls}" style="--a:${esc(a)};--b:${esc(b)}${img}"><b>${esc(initials(p))}</b><i>${esc(p.type === 'story' ? p.teller : (p.date ? pd(p.date).getFullYear() + ' · ' : '') + typeLabel(p.type))}</i></span>`;
 };
 const isPlaying = p => queue[qi]?.id === p.id && !media.paused;
 
@@ -325,7 +329,7 @@ function load(i, p = queue[i], at = null){
   $('nMoreFrom').textContent = p.type === 'story' ? 'All family stories ›' : k ? `More from ${k.name} ›` : '';
   $('nMoreFrom').dataset.go = p.type === 'story' ? '#stories' : k ? '#p-' + k.id : '';
   $('nSongs').innerHTML = p.moments.length > 1 ? `<div class="songs"><h3>${p.moments.length} songs in this recording</h3><ul style="list-style:none;margin:0;padding:0">${p.moments.map(m => `<li><button class="mo" type="button" data-t="${+m.t}">${esc(m.label)}<span>${fmt(m.t)}</span></button></li>`).join('')}</ul></div>` : '';
-  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({title:p.title, artist:who, album:D.site.name || 'Grandkids FM', artwork:ART});
+  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({title:p.title, artist:who, album:D.site.name || 'Grandkids FM', artwork: p.cover ? [{src:new URL(p.cover, location.href).href, sizes:'600x600', type:'image/jpeg'}] : ART});
   mark();
 }
 function toggle(){ if (qi < 0) return queue.length && load(0); media.paused ? media.play().catch(()=>{}) : media.pause(); }
