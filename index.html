@@ -189,7 +189,6 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
       <div class="bar"><span id="nCur">0:00</span><input id="nSeek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="nDur">0:00</span></div>
       <div class="ctl"><button id="nPrev" type="button" aria-label="Previous song">⏮</button><button class="pp" id="nPlay" type="button" aria-label="Play">▶</button><button id="nNext" type="button" aria-label="Next song">⏭</button></div>
       <p class="nnote" id="nNote"></p>
-      <p class="nshared" id="nShared"></p>
       <div class="extra"><button class="nb" id="nMoreFrom" type="button"></button><button class="nb" id="speakBtn" type="button" hidden>Play on a speaker or TV</button></div>
       <div id="nSongs"></div>
     </div>
@@ -321,7 +320,6 @@ function load(i, p = queue[i], at = null){
   $('nTitle').textContent = p.title;
   $('nMeta').textContent = p.type === 'story' ? `Told by ${who} · ${fmt(p.seconds)}` : `${who} · ${typeLabel(p.type)} · ${when(p)} · ${p.place}`;
   $('nNote').textContent = p.note || '';
-  $('nShared').textContent = p.sharedBy ? 'Shared by ' + p.sharedBy : '';
   const k = p.kids.length === 1 ? kidMap[p.kids[0]] : null;
   $('nMoreFrom').hidden = !(k || p.type === 'story');
   $('nMoreFrom').textContent = p.type === 'story' ? 'All family stories ›' : k ? `More from ${k.name} ›` : '';
