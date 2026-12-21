@@ -4,51 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grandkids FM</title>
-<meta name="claude:search" content="A family radio web page for grandparents: pick a grandchild's station and listen to concerts, recitals and home recordings play one after another. Styled like a cherry-red tabletop radio with a tuning dial, plus a shelf of recorded family stories that play one at a time. Also a home audio archive or listening jukebox.">
 <meta name="description" content="The grandkids' concerts, recitals, songs and poems, on the radio whenever you like.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, unhurried, written for grandparents: big type, few choices, nothing to figure out.
-   IDEA: the family's own tabletop radio. You don't pick files; you tune to a grandchild and let it play.
-   PICTURE: a cherry-red Bakelite radio whose dial tunes between stations; the grille breathes while it plays.
-   COLOUR and TYPE: mint wall, cherry cabinet, butter dial; DM Serif Display + Atkinson Hyperlegible (made for low vision).
-   LAYOUT: radio hero, "missed something?" shelf, every recording by school year, how families add recordings, sticky player. */
+   IDEA: the family's own tabletop radio. Tune in and it plays; tap "Now playing" for the record sleeve.
+   PICTURE: a cherry-red Bakelite radio; each recording gets its own sleeve in the performer's colours.
+   COLOUR and TYPE: mint wall, cherry cabinet, butter dial; DM Serif Display + Atkinson Hyperlegible.
+   LAYOUT: one-screen radio home, a Browse menu by person, short person pages, a Now playing sheet, a mini player. */
 :root{color-scheme:light dark;--bg:light-dark(#dcefe5,#12201b);--wall:light-dark(#c9e4d6,#0c1712);--ink:light-dark(#1d2a25,#eef4ef);--soft:light-dark(#4a5d55,#a9bcb2);--line:light-dark(rgba(29,42,37,.16),rgba(238,244,239,.16));--card:light-dark(#f4faf6,#1a2b24);--red:#c8382e;--red2:#8f2219;--butter:#f3c74b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;padding-bottom:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
 h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
-h2{font-size:clamp(34px,4.6vw,50px)}
 a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:8px}
 [hidden]{display:none!important}
-.wrap{max-width:1240px;margin:0 auto}.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.muted{color:var(--soft)}.sample{font-size:14px;color:var(--soft)}
+.wrap{max-width:1180px;margin:0 auto}.muted{color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .mark{font-family:"DM Serif Display",serif;font-size:28px;text-decoration:none}
-.nav .mark small{font-family:"Atkinson Hyperlegible",sans-serif;font-size:15px;color:var(--soft);margin-left:8px}
-.nav ul{display:flex;gap:clamp(12px,2.5vw,28px);list-style:none;margin:0;padding:0;flex-wrap:wrap}
-.nav ul a{text-decoration:none;color:var(--soft);font-weight:700;font-size:17px}.nav ul a:hover{color:var(--ink)}
-@media(max-width:640px){.nav .mark small,.nav ul li:nth-child(2),.nav ul li:nth-child(3){display:none}}
+.nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,14px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.mark{font-family:"DM Serif Display",serif;font-size:28px;text-decoration:none;white-space:nowrap}
+.navbtns{display:flex;gap:8px}
+.nb{min-height:48px;padding:0 18px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:17px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.nb[aria-expanded=true],.nb.cur{border-color:var(--red);color:var(--red)}
+.mega{position:fixed;left:0;right:0;top:69px;z-index:39;max-height:calc(100dvh - 69px);overflow:auto;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(0,0,0,.18);padding:18px max(4vw,14px) 28px}
+.mega .wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.mp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;border-top:6px solid var(--c,var(--soft))}
+.mp a.who{display:flex;justify-content:space-between;align-items:baseline;gap:8px;text-decoration:none;font-family:"DM Serif Display",serif;font-size:26px}
+.mp a.who span{font-family:"Atkinson Hyperlegible",sans-serif;font-size:15px;color:var(--soft)}
+.mp details{margin-top:6px}
+.mp summary{cursor:pointer;color:var(--red);font-weight:700;font-size:16px;min-height:40px;display:flex;align-items:center}
+.mp ol{list-style:none;margin:0;padding:0}
+.mp ol button{width:100%;text-align:left;border:0;background:none;padding:8px 0;border-top:1px solid var(--line);font-size:16px;display:flex;justify-content:space-between;gap:10px}
+.mp ol button span{color:var(--soft);white-space:nowrap}
+@media(max-width:520px){.mark{font-size:23px}.nb{padding:0 14px;font-size:16px}.mega{top:65px;max-height:calc(100dvh - 65px)}}
 </style>
 <nav class="nav">
-  <a class="mark" href="#top">Grandkids FM<small id="navFam">Garrity Family Radio</small></a>
-  <ul><li><a href="#radio">Radio</a></li><li><a href="#missed">Just added</a></li><li><a href="#stories">Family stories</a></li><li><a href="#how">How it works</a></li><li><a href="#all">Every recording</a></li></ul>
+  <a class="mark" href="#radio">Grandkids FM</a>
+  <div class="navbtns">
+    <a class="nb" href="#radio" id="navRadio">Radio</a>
+    <button class="nb" id="browseBtn" type="button" aria-expanded="false" aria-controls="mega">Browse ▾</button>
+  </div>
 </nav>
+<div class="mega" id="mega" hidden><div class="wrap" id="megaGrid"></div></div>
 
 <style>
-.hero{background:radial-gradient(90% 80% at 70% 40%,color-mix(in srgb,var(--butter) 22%,var(--bg)) 0%,var(--bg) 60%,var(--wall) 100%)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.hero h1{font-size:clamp(46px,7vw,88px)}
-.hero .tag{font-size:clamp(19px,2vw,22px);max-width:34ch;margin:18px 0 0;color:var(--soft)}
+.hero{padding:clamp(24px,4vw,56px) max(4vw,14px);background:radial-gradient(90% 80% at 70% 40%,color-mix(in srgb,var(--butter) 22%,var(--bg)) 0%,var(--bg) 60%,var(--wall) 100%);min-height:calc(100dvh - 69px - 90px);display:grid;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,60px);align-items:center;width:100%}
+.hero h1{font-size:clamp(40px,6vw,76px)}
 .hi{font-weight:700;color:var(--red);margin:0 0 10px;font-size:18px}
 .radio{position:relative;background:linear-gradient(160deg,#dc4a3e,var(--red) 45%,var(--red2));border-radius:38px 38px 26px 26px;padding:clamp(18px,3vw,30px);box-shadow:0 34px 60px rgba(60,20,10,.35),inset 0 2px 0 rgba(255,255,255,.35),inset 0 -6px 0 rgba(0,0,0,.18)}
 .radio::after{content:"";position:absolute;left:12%;right:12%;bottom:-14px;height:16px;border-radius:0 0 12px 12px;background:#5e1610;z-index:-1}
@@ -66,27 +76,27 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .ticks span.sel::before{opacity:1;transform:scale(1.4)}
 .scale{position:absolute;left:14px;right:14px;bottom:12px;height:10px;background:repeating-linear-gradient(90deg,#3a2a0a 0 2px,transparent 2px 12px);opacity:.4}
 .needle{position:absolute;top:50px;bottom:6px;width:3px;background:var(--red2);border-radius:2px;left:10%;transition:left .8s cubic-bezier(.3,1.4,.4,1)}
-.np{background:#2a0d09;color:#fbe7a6;border-radius:14px;padding:12px 16px;min-height:84px;box-shadow:inset 0 2px 8px rgba(0,0,0,.5)}
+.np{display:block;width:100%;text-align:left;border:0;background:#2a0d09;color:#fbe7a6;border-radius:14px;padding:12px 16px;min-height:84px;box-shadow:inset 0 2px 8px rgba(0,0,0,.5)}
 .np b{display:block;font-size:20px;line-height:1.2}
 .np span{font-size:15px;opacity:.8}
+.np em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--butter);margin-top:6px}
 .knobs{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,18px);margin-top:clamp(14px,2.4vw,22px)}
 .knob{width:56px;height:56px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#fff3cf,#d9b25a 60%,#8a6a22);box-shadow:0 4px 8px rgba(0,0,0,.35);font-size:18px;color:#3a2a0a;display:grid;place-items:center}
 .knob.big{width:84px;height:84px;font-size:28px}
-.stations{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
-.st{min-height:52px;padding:0 20px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:18px;display:inline-flex;align-items:center;gap:10px}
+.stations{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0;padding:0;list-style:none}
+.st{min-height:50px;padding:0 18px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:17px;display:inline-flex;align-items:center;gap:10px}
 .st i{width:14px;height:14px;border-radius:50%;background:var(--c,var(--soft))}
 .st[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
 .sleep{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;font-size:16px;color:var(--soft)}
 .sleep select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.radio{order:-1}}
-@media(max-width:480px){.face{grid-template-columns:1fr}.grille{min-height:0;padding:14px 0}.grille i{width:26%}}
+@media(max-width:860px){.hero{min-height:0}.hero .wrap{grid-template-columns:1fr}.radio{order:-1}}
+@media(max-width:480px){.face{grid-template-columns:1fr}.grille{min-height:0;padding:14px 0}.grille i{width:26%}.np b{font-size:18px}}
 </style>
-<header class="band hero" id="top">
-  <div class="wrap" id="radio">
+<main id="vRadio" class="hero">
+  <div class="wrap">
     <div>
-      <p class="hi" id="hi">Good evening</p>
+      <p class="hi" id="hi">The radio station for Grandmama and Grand</p>
       <h1 id="welcome">Good evening, Mom and Dad</h1>
-      <p class="tag" id="tagline"></p>
       <ul class="stations" id="stations" aria-label="Stations"></ul>
       <div class="sleep"><label for="sleepSel">Turn off after</label>
         <select id="sleepSel"><option value="0">Keep playing</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option><option value="end">This recording ends</option></select>
@@ -97,7 +107,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
         <div class="grille" aria-hidden="true"><i></i></div>
         <div class="dialbox">
           <div class="dial" aria-hidden="true"><div class="tuned" id="tuned">Everyone</div><div class="ticks" id="ticks"></div><div class="scale"></div><div class="needle" id="needle"></div></div>
-          <div class="np" aria-live="polite"><b id="npTitle">Press play to tune in</b><span id="npSub">Everyone · newest first</span></div>
+          <button class="np" id="npBtn" type="button" aria-live="polite"><b id="npTitle">Press play to tune in</b><span id="npSub">Everyone · newest first</span><em id="npMore" hidden>What's playing? ›</em></button>
         </div>
       </div>
       <div class="knobs">
@@ -107,156 +117,89 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
       </div>
     </div>
   </div>
-</header>
+</main>
 
 <style>
-.now{background:var(--wall)}
-.now .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.now[hidden]{display:none}
-@media(max-width:760px){.now .wrap{grid-template-columns:1fr}}
-.moments{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
-.mo{width:100%;display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:56px;padding:0 18px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:700;text-align:left}
-.mo span{flex:none;color:var(--soft);font-variant-numeric:tabular-nums;font-weight:400;white-space:nowrap}
-.st.empty{opacity:.55}.st.empty::after{content:"soon";font-size:13px;font-weight:400}
-.speak{margin-left:10px}
-@media(max-width:600px){.mo{font-size:17px;padding:10px 14px;gap:10px;line-height:1.25}.mo span{font-size:15px}.np b{font-size:18px}}
-.mo.here{border-color:var(--red)}
-.shared{font-size:16px;color:var(--soft);margin-top:14px}
-</style>
-<section class="band now" id="nowBand" hidden>
-  <div class="wrap">
-    <div>
-      <p class="hi">On the radio now</p>
-      <h2 id="nowTitle"></h2>
-      <p id="nowMeta" class="muted" style="margin:10px 0 0"></p>
-      <p id="nowNote" style="max-width:56ch;margin:16px 0 0"></p>
-      <p class="shared" id="nowShared"></p>
-    </div>
-    <div>
-      <h3 style="font-size:28px">Skip to the good part</h3>
-      <ul class="moments" id="moments"></ul>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px"><button class="st" id="watchBtn" type="button" hidden>Watch the video instead</button><button class="st" id="speakBtn" type="button" hidden>Play on a speaker or TV</button></div>
-    </div>
-  </div>
-</section>
-
-<style>
-.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px;margin-top:28px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.tile .who{display:flex;gap:6px;flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700;padding:3px 12px;border-radius:99px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--ink)}
-.chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
-.tile h3{font-size:27px}
-.tile p{margin:0;color:var(--soft);font-size:17px}
-.play{margin-top:auto;min-height:54px;border-radius:99px;border:0;background:var(--red);color:#fff;font-weight:700;font-size:18px;display:inline-flex;align-items:center;justify-content:center;gap:10px}
-.play.on{background:var(--ink);color:var(--bg)}
-.empty{padding:28px;border-radius:20px;border:2px dashed var(--line);color:var(--soft)}
-</style>
-<section class="band" id="missed">
-  <div class="wrap">
-    <h2>Missed one? Hear it back</h2>
-    <p class="muted" style="max-width:58ch;margin:14px 0 0">New recordings from this past year that you haven't finished yet. Anything you start picks up right where you left off.</p>
-    <div class="shelf" id="newShelf"></div>
-    <p class="sample" style="margin-top:22px">Recordings from the family Drive, trimmed and leveled. A few dates and who is playing are still to confirm.</p>
-  </div>
-</section>
-
-<style>
-.how{background:var(--red);color:#fff6ea}
-.how .muted{color:#ffd9cf}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px);list-style:none;margin:32px 0 0;padding:0;counter-reset:s}
-.steps li{border-top:2px solid rgba(255,246,234,.4);padding-top:18px}
-.steps b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:28px;line-height:1.1;margin-bottom:8px}
-.steps p{margin:0;color:#ffe6dc}
-@media(max-width:760px){.steps{grid-template-columns:1fr}}
-</style>
-<section class="band" id="stories" hidden>
-  <div class="wrap">
-    <h2>Family stories</h2>
-    <p class="muted" style="max-width:58ch;margin:14px 0 0">Uncle Jim Garrity, telling it the way it happened. These stay off the radio: pick one, sit back, and it stops when the story's done.</p>
-    <div class="shelf" id="storyShelf"></div>
-  </div>
-</section>
-
-<section class="band how" id="how">
-  <div class="wrap">
-    <h2>Everybody films the concert. Nobody watches it.</h2>
-    <p class="muted" style="max-width:60ch;margin:14px 0 0">Grandkids FM turns those videos and voice memos into something grandparents actually enjoy: the sound of the grandkids, playing in the background while you cook, read or drive.</p>
-    <ol class="steps">
-      <li><b>Families share</b><p>Upload the concert video from your phone, or share a voice memo straight from the app. Kids can add their own songs and poems.</p></li>
-      <li><b>Grandkids FM keeps the music</b><p>Each recording is filed by grandchild, school year and occasion, with a note about what to listen for and where the solo starts.</p></li>
-      <li><b>Grandparents tune in</b><p>No menus. Pick a grandchild, or everyone, and it plays like a radio station. Missed the concert? It's waiting for you.</p></li>
-    </ol>
-  </div>
-</section>
-
-<style>
-.filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.f{min-height:48px;padding:0 18px;border-radius:99px;border:2px solid var(--line);background:none;font-weight:700;font-size:17px}
-.f[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.year{margin-top:40px}
-.year h3{font-size:30px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.page{padding:clamp(24px,4vw,48px) max(4vw,14px)}
+.phead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:3px solid var(--c,var(--red))}
+.phead h1{font-size:clamp(40px,6vw,64px)}
+.playall{min-height:52px;padding:0 22px;border-radius:99px;border:0;background:var(--red);color:#fff;font-weight:700;font-size:18px}
+.cat{margin-top:28px}
+.cat h2{font-size:28px;margin-bottom:6px}
 .rows{list-style:none;margin:0;padding:0}
-.row{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
-.row .dt{color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:17px}
-.row .tt{font-weight:700;font-size:20px}
-.trk{margin-top:8px}
-.trk summary{cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;font-weight:700;font-size:16px;color:var(--red);list-style:none}
-.trk summary::-webkit-details-marker{display:none}
-.trk summary::after{content:"▾";transition:transform .2s}
-.trk[open] summary::after{transform:rotate(180deg)}
-.trk ol{list-style:none;margin:4px 0 0;padding:0;border-left:3px solid var(--line)}
-.tk{display:flex;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:6px 12px;border:0;background:none;text-align:left;font-size:17px;border-radius:10px}
-.tk span{flex:none;color:var(--soft);font-variant-numeric:tabular-nums}
-.tk:hover{background:var(--card)}
-.tk.here{font-weight:700;color:var(--red)}
-.tk.here{background:var(--card);box-shadow:inset 4px 0 var(--red)}
-.row .sub{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:4px;font-size:16px;color:var(--soft)}
-.row .acts{display:flex;gap:8px;align-items:center}
-.row .play{margin:0;min-height:50px;padding:0 20px}
-.done{font-size:14px;color:var(--soft)}
-@media(max-width:620px){.row{grid-template-columns:1fr}.row .acts{justify-content:flex-start}}
-footer{padding:32px max(5vw,16px);border-top:1px solid var(--line);color:var(--soft);font-size:16px}
+.rec{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rec .t{font-weight:700;font-size:19px;line-height:1.25}
+.rec .s{font-size:15px;color:var(--soft)}
+.rp{min-width:52px;height:52px;border-radius:99px;border:0;background:var(--red);color:#fff;font-size:18px;padding:0 16px;white-space:nowrap}
+.rp.on{background:var(--ink);color:var(--bg)}
+.rec .art i{display:none}.rec .art b{font-size:22px}
+@media(max-width:520px){.rec{grid-template-columns:52px minmax(0,1fr) auto;gap:10px}.rp{padding:0;width:52px}.rp b{display:none}}
+.art{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:linear-gradient(145deg,var(--a),var(--b));color:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.art::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 80% 120%,rgba(255,255,255,.14) 0 2px,transparent 2px 9px)}
+.art b{position:relative;font-family:"DM Serif Display",serif;font-weight:400;font-size:28px;letter-spacing:.02em}
+.art i{position:absolute;left:8%;right:8%;bottom:7%;font-style:normal;font-size:12px;font-weight:700;text-align:center;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
-<section class="band" id="all">
-  <div class="wrap">
-    <h2>Every recording</h2>
-    <p class="muted" style="margin:14px 0 0">From the very first stage to last week, by school year.</p>
-    <div class="filters" id="kidF" aria-label="Grandchild"></div>
-    <div class="filters" id="typeF" aria-label="Kind of recording"></div>
-    <div id="years"></div>
-  </div>
-</section>
-<footer><div class="wrap">Made with love for <span id="footFor"></span> by <span id="footBy"></span>. Every recording belongs to the family.</div></footer>
+<main id="vPage" class="page" hidden><div class="wrap" id="pageBody"></div></main>
 
 <style>
-.player{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px max(3vw,12px) calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--wall) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s}
-.player.show{transform:none}
-.p-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.p-title span{font-weight:400;color:var(--soft)}
-.p-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px;color:var(--soft);font-variant-numeric:tabular-nums}
+.sheet{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;padding:max(14px,env(safe-area-inset-top)) max(4vw,14px) 40px}
+.sheet .top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1180px;margin:0 auto 14px}
+.sheet .top b{font-size:15px;color:var(--soft);letter-spacing:.02em}
+.close{min-height:48px;padding:0 18px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:17px}
+.nowgrid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.big.art{border-radius:20px;box-shadow:0 24px 50px rgba(0,0,0,.3)}
+.big.art b{font-size:clamp(64px,10vw,130px)}
+.big.art i{font-size:clamp(14px,1.6vw,18px)}
+.nowgrid h2{font-size:clamp(34px,4.4vw,52px)}
+.nmeta{color:var(--soft);margin:10px 0 0}
+.nnote{margin:14px 0 0;max-width:56ch}
+.nshared{font-size:15px;color:var(--soft);margin:10px 0 0}
+.bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px;color:var(--soft);font-variant-numeric:tabular-nums;margin-top:20px}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--red) var(--p,0%),var(--line) var(--p,0%))}
 input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--red) var(--p,0%),var(--line) var(--p,0%))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--ink);margin-top:-7px}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:var(--ink)}
-@media(max-width:600px){.p-bar{font-size:13px;gap:6px}.row .dt{font-size:15px}}
-.p-ctl button{width:58px;height:58px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:22px}
-.screen{position:fixed;inset:0;z-index:40;background:rgba(10,14,12,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px}
-.screen.open{display:flex}
-.screen video{width:min(100%,960px);max-height:75vh;border-radius:12px;background:#000}
-.screen button{min-height:52px;padding:0 24px;border-radius:99px;border:0;background:var(--butter);color:#3a2a0a;font-weight:700;font-size:18px}
+.ctl{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:8px}
+.ctl button{width:60px;height:60px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:20px}
+.ctl .pp{width:84px;height:84px;border:0;background:var(--red);color:#fff;font-size:30px}
+.extra{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.songs{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line)}
+.songs h3{font-size:24px;margin:16px 0 6px}
+.mo{width:100%;display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:54px;padding:6px 14px;border:0;border-bottom:1px solid var(--line);background:none;font-size:18px;text-align:left}
+.mo span{flex:none;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mo.here{background:var(--card);box-shadow:inset 4px 0 var(--red);font-weight:700;color:var(--red)}
+@media(max-width:760px){.nowgrid{grid-template-columns:1fr}.big.art{max-width:min(78vw,420px);margin:0 auto}.nowgrid h2{text-align:center}.nmeta{text-align:center}}
+.player{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px max(3vw,12px) calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--wall) 95%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s}
+.player.show{transform:none}
+.pinfo{display:contents}
+.popen{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;grid-column:1/3;border:0;background:none;text-align:left;padding:0}
+.popen .t{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.popen .s{font-size:15px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.popen .art b{font-size:20px}.popen .art i{display:none}
+.pplay{width:56px;height:56px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:22px}
 </style>
-<div class="player" id="player" role="region" aria-label="Radio player">
-  <div><div class="p-title" id="pTitle">—</div>
-    <div class="p-bar"><span id="pCur">0:00</span><input id="pSeek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="pDur">0:00</span></div></div>
-  <div class="p-ctl"><button id="pPlay" type="button" aria-label="Play">▶</button></div>
+<div class="sheet" id="now" role="dialog" aria-modal="true" aria-label="Now playing" hidden>
+  <div class="top"><b>NOW PLAYING · <span id="nStation"></span></b><button class="close" id="nClose" type="button">Close ✕</button></div>
+  <div class="nowgrid">
+    <div id="nArt"></div>
+    <div>
+      <h2 id="nTitle"></h2>
+      <p class="nmeta" id="nMeta"></p>
+      <div class="bar"><span id="nCur">0:00</span><input id="nSeek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="nDur">0:00</span></div>
+      <div class="ctl"><button id="nPrev" type="button" aria-label="Previous song">⏮</button><button class="pp" id="nPlay" type="button" aria-label="Play">▶</button><button id="nNext" type="button" aria-label="Next song">⏭</button></div>
+      <p class="nnote" id="nNote"></p>
+      <p class="nshared" id="nShared"></p>
+      <div class="extra"><button class="nb" id="nMoreFrom" type="button"></button><button class="nb" id="speakBtn" type="button" hidden>Play on a speaker or TV</button></div>
+      <div id="nSongs"></div>
+    </div>
+  </div>
+</div>
+<div class="player" id="player" role="region" aria-label="Player">
+  <button class="popen" id="pOpen" type="button" aria-label="Open now playing"><span id="pArt"></span><span><span class="t" id="pTitle">—</span><span class="s" id="pSub" style="display:block"></span></span></button>
+  <button class="pplay" id="pPlay" type="button" aria-label="Play">▶</button>
 </div>
 <audio id="media" preload="auto" x-webkit-airplay="allow"></audio>
-<div class="screen" id="screen" role="dialog" aria-label="Video">
-  <video id="vid" playsinline preload="none"></video>
-  <button id="closeScreen" type="button">Back to just listening</button>
-</div>
 
 <script>
 {
@@ -265,147 +208,134 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const fmt = s => !isFinite(s) ? '0:00' : Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
 const pd = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
 const fd = (s, o={month:'short',day:'numeric',year:'numeric'}) => pd(s).toLocaleDateString('en-US', o);
-const schoolYear = s => { const d = pd(s), y = d.getMonth() >= 6 ? d.getFullYear() : d.getFullYear()-1; return y + '–' + String(y+1).slice(2); };
 const store = { get(k, f){ try { return JSON.parse(localStorage.getItem('encore.'+k)) ?? f; } catch(e){ return f; } },
                 set(k, v){ try { localStorage.setItem('encore.'+k, JSON.stringify(v)); } catch(e){} } };
-const media = $('media'), vid = $('vid');
+const media = $('media');
 const ART = [{src: new URL('cover.png', location.href).href, sizes:'512x512', type:'image/png'}];
-let storyMode = false, D, kidMap = {}, stations = [], station = 0, queue = [], qi = -1, kidFilter = 'all', typeFilter = 'all', sleepAt = 0;
+let D, kidMap = {}, stations = [], station = 0, queue = [], qi = -1, qLabel = 'Everyone', storyMode = false, sleepAt = 0, seeking = false, lastSave = 0;
 const pos = store.get('pos', {}), heard = store.get('heard', {});
+
+const whoOf = p => p.teller || p.kids.map(k => kidMap[k]?.name).filter(Boolean).join(' & ') || 'The family';
+const when = (p, o) => p.date ? fd(p.date, o) : 'Family story';
+const typeLabel = id => id === 'story' ? 'Family story' : (D.types.find(t => t.id === id)?.label.replace(/s$/,'') || '');
+const initials = p => p.type === 'story' ? 'Story' : (p.kids.length ? p.kids.map(k => (kidMap[k]?.name || '?').split(/[ &]+/).map(w => w[0]).join('')).join('+') : '♪');
+const artOf = (p, cls = '') => {
+  const cs = p.type === 'story' ? ['#8a6a3a','#3a2a18'] : p.kids.map(k => kidMap[k]?.color).filter(Boolean);
+  const a = cs[0] || '#c8382e', b = cs[1] || '#2a0d09';
+  return `<span class="art ${cls}" style="--a:${esc(a)};--b:${esc(b)}"><b>${esc(initials(p))}</b><i>${esc(p.type === 'story' ? p.teller : (p.date ? pd(p.date).getFullYear() + ' · ' : '') + typeLabel(p.type))}</i></span>`;
+};
+const isPlaying = p => queue[qi]?.id === p.id && !media.paused;
 
 async function init(){
   try { D = await (await fetch('performances.json', {cache:'no-cache'})).json(); }
-  catch(e){ $('newShelf').innerHTML = '<div class="empty">Could not load performances.json.</div>'; return; }
-  const S = D.site;
+  catch(e){ $('npTitle').textContent = 'Could not load the recordings.'; return; }
   D.kids.forEach(k => kidMap[k.id] = k);
   D.performances.sort((a,b) => b.date.localeCompare(a.date));
-  D.stories = (D.stories || []).map(s => ({...s, kids:[], type:'story', moments:[], media:'audio', date:'', grade:s.teller, place:'Family story', sharedBy:s.sharedBy || 'Jim, from the family\'s Google Drive'}));
-  const h = new Date().getHours();
+  D.stories = (D.stories || []).map(s => ({...s, kids:[], type:'story', moments:[], date:'', grade:s.teller, place:'Family story', sharedBy:s.sharedBy || 'Jim'}));
+  const h = new Date().getHours(), S = D.site;
   $('hi').textContent = 'The radio station for ' + S.listener;
   $('welcome').textContent = S.welcome.replace(/^Good \w+/, h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening');
-  $('tagline').textContent = S.tagline;
-  $('navFam').textContent = S.family + ' Family Radio';
-  $('footFor').textContent = S.listener; $('footBy').textContent = S.contact;
-
   const recent = p => (new Date() - pd(p.date)) / 864e5 < 365;
-  stations = [{label:'Everyone', short:'All', sub:'everyone, newest first', list:() => D.performances}]
-    .concat(D.kids.map(k => ({label:k.name, short:k.short, color:k.color, sub:k.name + ' only, newest first', list:() => D.performances.filter(p => p.kids.includes(k.id))})))
-    .concat([{label:'Just added', short:'New', sub:'the past year', list:() => D.performances.filter(recent)},
-             {label:'Way back', short:'Early', sub:'from the very beginning', list:() => [...D.performances].reverse()}]);
+  stations = [{label:'Everyone', sub:'everyone, newest first', list:() => D.performances}]
+    .concat(D.kids.map(k => ({label:k.name, color:k.color, sub:k.name + ', newest first', list:() => byPerson(k.id)})))
+    .concat([{label:'Just added', sub:'the past year', list:() => D.performances.filter(recent)},
+             {label:'Way back', sub:'from the very beginning', list:() => [...D.performances].reverse()}]);
   $('ticks').innerHTML = stations.map(() => '<span></span>').join('');
-  $('stations').innerHTML = stations.map((s,i) => `<li><button class="st${s.list().length ? '' : ' empty'}" type="button" data-st="${i}" aria-pressed="${i===0}" style="--c:${esc(s.color||'')}">${s.color?'<i></i>':''}${esc(s.label)}</button></li>`).join('');
+  $('stations').innerHTML = stations.map((s,i) => `<li><button class="st" type="button" data-st="${i}" aria-pressed="${i===0}" style="--c:${esc(s.color||'')}">${s.color?'<i></i>':''}${esc(s.label)}</button></li>`).join('');
+  renderMega(); tune(0, false); route();
+}
+const byPerson = id => D.performances.filter(p => p.kids.includes(id));
 
-  const fb = (id, items, cur) => $(id).innerHTML = items.map(([v,l]) => `<button class="f" type="button" data-v="${esc(v)}" aria-pressed="${v===cur}">${esc(l)}</button>`).join('');
-  fb('kidF', [['all','Everyone'], ...D.kids.map(k => [k.id, k.name])], kidFilter);
-  fb('typeF', [['all','Everything'], ...D.types.map(t => [t.id, t.label])], typeFilter);
-  tune(0, false); renderAll(); renderNew(); renderStories();
-}
-
-const when = (p, o) => p.date ? fd(p.date, o) : 'Family story';
-const whoOf = p => p.teller || p.kids.map(k => kidMap[k]?.name).filter(Boolean).join(' & ') || 'The family';
-const chips = p => p.kids.map(id => `<span class="chip" style="--c:${esc(kidMap[id]?.color)}">${esc(kidMap[id]?.name)}</span>`).join('');
-const typeLabel = id => id === 'story' ? 'Family story' : D.types.find(t => t.id === id)?.label.replace(/s$/,'') || '';
-const playLabel = p => { const me = queue[qi]?.id === p.id && !media.paused; return me ? '❚❚ Pause' : pos[p.id] > 3 && !heard[p.id] ? '▶ Keep listening' : '▶ Listen'; };
-
-const openSet = new Set(), closedSet = new Set();
-const trackList = p => p.moments.length > 1 ? `<details class="trk" data-id="${esc(p.id)}" ${openSet.has(p.id) || (queue[qi]?.id === p.id && !closedSet.has(p.id)) ? 'open' : ''}><summary>${p.moments.length} songs</summary><ol>${p.moments.map(m => `<li><button type="button" class="tk" data-pid="${esc(p.id)}" data-pt="${+m.t}">${esc(m.label)}<span>${fmt(m.t)}</span></button></li>`).join('')}</ol></details>` : '';
-function renderNew(){
-  const list = D.performances.filter(p => (new Date() - pd(p.date)) / 864e5 < 365 && !heard[p.id]);
-  $('newShelf').innerHTML = list.length ? list.map(p => `<article class="tile">
-    <div class="who">${chips(p)}</div><h3>${esc(p.title)}</h3>
-    <p>${esc(fd(p.date))} · ${esc(p.place)}</p><p>${esc(p.note)}</p>${trackList(p)}
-    <button class="play${queue[qi]?.id===p.id&&!media.paused?' on':''}" type="button" data-play="${esc(p.id)}">${playLabel(p)}</button></article>`).join('')
-    : '<div class="empty">You\'re all caught up. Tune in above to hear old favorites.</div>';
-}
-function renderStories(){
-  $('stories').hidden = !D.stories.length;
-  $('storyShelf').innerHTML = D.stories.map(p => `<article class="tile">
-    <div class="who"><span class="chip">${esc(p.teller)}</span></div><h3>${esc(p.title)}</h3>
-    <p>${esc(fmt(p.seconds))} · ${esc(p.note)}</p>
-    <button class="play${queue[qi]?.id===p.id&&!media.paused?' on':''}" type="button" data-story="${esc(p.id)}">${playLabel(p)}</button></article>`).join('');
-}
-function playStory(id){
-  if (queue[qi]?.id === id) return toggle();
-  const p = D.stories.find(x => x.id === id); if (!p) return;
-  storyMode = true; queue = [p]; qi = -1;
-  $('tuned').textContent = 'Family stories';
-  load(0);
-}
-function renderAll(){
-  const list = D.performances.filter(p => (kidFilter==='all' || p.kids.includes(kidFilter)) && (typeFilter==='all' || p.type===typeFilter));
-  const yrs = [...new Set(list.map(p => schoolYear(p.date)))];
-  $('years').innerHTML = yrs.length ? yrs.map(y => `<div class="year"><h3>${esc(y)} school year</h3><ul class="rows">${
-    list.filter(p => schoolYear(p.date)===y).map(p => `<li class="row">
-      <span class="dt">${esc(fd(p.date, {month:'short', day:'numeric'}))}</span>
-      <div><div class="tt">${esc(p.title)}</div><div class="sub">${chips(p)}<span>${esc(typeLabel(p.type))} · ${esc(p.grade)}</span>${heard[p.id]?'<span class="done">✓ Heard</span>':''}</div>${trackList(p)}</div>
-      <div class="acts"><button class="play${queue[qi]?.id===p.id&&!media.paused?' on':''}" type="button" data-play="${esc(p.id)}">${playLabel(p)}</button></div>
-    </li>`).join('')}</ul></div>`).join('') : '<div class="empty" style="margin-top:28px">Nothing here yet for that choice.</div>';
+function renderMega(){
+  const card = (href, name, color, list, count) => `<div class="mp" style="--c:${esc(color)}">
+    <a class="who" href="${href}">${esc(name)} <span>${count} ›</span></a>
+    <details><summary>Pick a recording ▾</summary><ol>${list.map(p => `<li><button type="button" data-play="${esc(p.id)}" data-from="${esc(href)}">${esc(p.title)}<span>${p.date ? pd(p.date).getFullYear() : fmt(p.seconds)}</span></button></li>`).join('')}</ol></details></div>`;
+  $('megaGrid').innerHTML = D.kids.filter(k => byPerson(k.id).length).map(k => { const l = byPerson(k.id); return card('#p-' + k.id, k.name, k.color, l, l.length + (l.length === 1 ? ' recording' : ' recordings')); }).join('')
+    + (D.stories.length ? card('#stories', 'Family stories', '#8a6a3a', D.stories, D.stories.length + ' stories') : '');
 }
 
+function route(){
+  const h = location.hash.slice(1);
+  $('browseBtn').setAttribute('aria-expanded', 'false'); $('mega').hidden = true;
+  const isRadio = !h || h === 'radio';
+  $('vRadio').hidden = !isRadio; $('vPage').hidden = isRadio;
+  $('navRadio').classList.toggle('cur', isRadio);
+  if (!isRadio) renderPage(h);
+  window.scrollTo(0, 0);
+}
+function renderPage(h){
+  const row = (p, from) => `<li class="rec">${artOf(p)}<div><div class="t">${esc(p.title)}</div><div class="s">${esc(p.type === 'story' ? 'Told by ' + p.teller + ' · ' + fmt(p.seconds) : when(p) + ' · ' + p.place)}${p.moments.length > 1 ? ' · ' + p.moments.length + ' songs' : ''}${heard[p.id] ? ' · ✓ heard' : ''}</div></div>
+    <button class="rp${isPlaying(p) ? ' on' : ''}" type="button" data-play="${esc(p.id)}" data-from="${esc(from)}" aria-label="${isPlaying(p) ? 'Pause' : 'Play'} ${esc(p.title)}">${isPlaying(p) ? '❚❚' : '▶'}<b>${isPlaying(p) ? ' Pause' : pos[p.id] > 3 && !heard[p.id] ? ' Keep listening' : ' Play'}</b></button></li>`;
+  let html = '';
+  if (h === 'stories') {
+    html = `<div class="phead" style="--c:#8a6a3a"><h1>Family stories</h1></div><p class="muted">Stories told by the family. Each one plays on its own and then stops.</p><ul class="rows">${D.stories.map(p => row(p, '#stories')).join('')}</ul>`;
+  } else if (h.startsWith('p-') && kidMap[h.slice(2)]) {
+    const k = kidMap[h.slice(2)], list = byPerson(k.id);
+    const cats = D.types.filter(t => list.some(p => p.type === t.id));
+    html = `<div class="phead" style="--c:${esc(k.color)}"><h1>${esc(k.name)}</h1><button class="playall" type="button" data-person="${esc(k.id)}">▶ Play all of ${esc(k.name)}</button></div>`
+      + cats.map(t => `<section class="cat"><h2>${esc(t.label)}</h2><ul class="rows">${list.filter(p => p.type === t.id).map(p => row(p, '#' + h)).join('')}</ul></section>`).join('');
+  } else { location.hash = 'radio'; return; }
+  $('pageBody').innerHTML = html;
+}
+
+function placeNeedle(i){ $('needle').style.left = `calc(14px + (100% - 28px) * ${((i + .5) / stations.length).toFixed(4)} - 1.5px)`; }
 function tune(i, play = true){
   const list = stations[i].list();
-  if (!list.length) {
-    $('needle').style.left = `calc(14px + (100% - 28px) * ${((i + .5) / stations.length).toFixed(4)} - 1.5px)`;
-    $('tuned').textContent = stations[i].label;
-    $('npTitle').textContent = 'Nothing on ' + stations[i].label + "'s station yet";
-    $('npSub').textContent = 'Recordings show up here as the family adds them.';
-    setTimeout(() => {
-      $('needle').style.left = `calc(14px + (100% - 28px) * ${((station + .5) / stations.length).toFixed(4)} - 1.5px)`;
-      $('tuned').textContent = stations[station].label;
-      const p = queue[qi];
-      $('npTitle').textContent = p ? p.title : 'Press play to tune in';
-      $('npSub').textContent = p ? whoOf(p) + ' · ' + when(p, {month:'short', year:'numeric'}) : stations[station].sub;
-    }, 3500); return;
-  }
-  storyMode = false; station = i; queue = list; qi = -1;
-  const n = stations.length, el = $('needle');
-  el.style.left = `calc(14px + (100% - 28px) * ${((i + .5) / n).toFixed(4)} - 1.5px)`;
+  if (!list.length) return;
+  station = i; storyMode = false; queue = list; qi = -1; qLabel = stations[i].label;
+  placeNeedle(i);
   document.querySelectorAll('#ticks span').forEach((s,j) => s.classList.toggle('sel', j===i));
-  $('tuned').textContent = stations[i].label;
+  $('tuned').textContent = qLabel;
   document.querySelectorAll('[data-st]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.st === i)));
   $('npSub').textContent = stations[i].label === 'Everyone' ? 'Everyone · newest first' : stations[i].sub;
-  if (play && queue.length) load(0);
+  if (play) load(0);
+}
+function setQueue(list, label, story = false){
+  storyMode = story; queue = list; qLabel = label;
+  const si = stations.findIndex(s => s.label === label);
+  if (si >= 0) { station = si; placeNeedle(si); document.querySelectorAll('[data-st]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.st === si))); document.querySelectorAll('#ticks span').forEach((s,j) => s.classList.toggle('sel', j===si)); }
+  $('tuned').textContent = label;
+}
+function playFrom(id, from, at = null){
+  if (queue[qi]?.id === id && at == null) return toggle();
+  if (from === '#stories') setQueue(D.stories, 'Family stories', true);
+  else if (from && from.startsWith('#p-')) setQueue(byPerson(from.slice(3)), kidMap[from.slice(3)].name);
+  else if (!queue.some(x => x.id === id) || storyMode) setQueue(D.performances, 'Everyone');
+  load(queue.findIndex(x => x.id === id), undefined, at);
+  openNow();
 }
 function load(i, p = queue[i], at = null){
+  if (!p) return;
   qi = i;
   const resume = at != null ? at : (!heard[p.id] && pos[p.id] > 3 ? pos[p.id] : 0);
   media.src = p.file;
   media.addEventListener('loadedmetadata', () => { if (resume) media.currentTime = resume; }, {once:true});
   media.play().catch(()=>{});
-  const who = whoOf(p);
-  $('npTitle').textContent = p.title; $('npSub').textContent = who + ' · ' + when(p, {month:'short', year:'numeric'});
-  $('pTitle').innerHTML = `${esc(p.title)} <span>· ${esc(who)}</span>`;
+  const who = whoOf(p), sub = who + ' · ' + when(p, {month:'short', year:'numeric'});
+  $('npTitle').textContent = p.title; $('npSub').textContent = sub; $('npMore').hidden = false;
+  $('pTitle').textContent = p.title; $('pSub').textContent = sub; $('pArt').innerHTML = artOf(p);
   $('player').classList.add('show');
-  $('nowBand').hidden = false;
-  $('nowTitle').textContent = p.title;
-  $('nowMeta').textContent = p.type === 'story' ? `Told by ${who} · ${fmt(p.seconds)}` : `${who} · ${typeLabel(p.type)} · ${p.grade} · ${when(p)} · ${p.place}`;
-  $('nowNote').textContent = p.note;
-  $('nowShared').textContent = 'Shared by ' + p.sharedBy;
-  $('moments').innerHTML = p.moments.length ? p.moments.map(m => `<li><button class="mo" type="button" data-t="${+m.t}">${esc(m.label)}<span>${fmt(m.t)}</span></button></li>`).join('')
-    : `<li class="muted">${p.type === 'story' ? 'One story. It stops when he\'s done.' : 'Just one piece. Sit back and enjoy it from the top.'}</li>`;
-  $('watchBtn').hidden = p.media !== 'video';
+  $('nArt').innerHTML = artOf(p, 'big');
+  $('nStation').textContent = qLabel.toUpperCase();
+  $('nTitle').textContent = p.title;
+  $('nMeta').textContent = p.type === 'story' ? `Told by ${who} · ${fmt(p.seconds)}` : `${who} · ${typeLabel(p.type)} · ${when(p)} · ${p.place}`;
+  $('nNote').textContent = p.note || '';
+  $('nShared').textContent = p.sharedBy ? 'Shared by ' + p.sharedBy : '';
+  const k = p.kids.length === 1 ? kidMap[p.kids[0]] : null;
+  $('nMoreFrom').hidden = !(k || p.type === 'story');
+  $('nMoreFrom').textContent = p.type === 'story' ? 'All family stories ›' : k ? `More from ${k.name} ›` : '';
+  $('nMoreFrom').dataset.go = p.type === 'story' ? '#stories' : k ? '#p-' + k.id : '';
+  $('nSongs').innerHTML = p.moments.length > 1 ? `<div class="songs"><h3>${p.moments.length} songs in this recording</h3><ul style="list-style:none;margin:0;padding:0">${p.moments.map(m => `<li><button class="mo" type="button" data-t="${+m.t}">${esc(m.label)}<span>${fmt(m.t)}</span></button></li>`).join('')}</ul></div>` : '';
   if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({title:p.title, artist:who, album:D.site.name || 'Grandkids FM', artwork:ART});
   mark();
 }
-function playOne(id){
-  const p = D.performances.find(x => x.id === id);
-  const at = queue.findIndex(x => x.id === id);
-  if (at === qi && qi >= 0) return toggle();
-  if (at >= 0) return load(at);
-  tune(0, false); load(queue.findIndex(x => x.id === id));
-}
-function playAt(id, t){
-  if (queue[qi]?.id === id) { media.currentTime = t; if (media.paused) media.play().catch(()=>{}); return; }
-  let at = queue.findIndex(x => x.id === id);
-  if (at < 0) { tune(0, false); at = queue.findIndex(x => x.id === id); }
-  if (at >= 0) load(at, queue[at], t);
-}
 function toggle(){ if (qi < 0) return queue.length && load(0); media.paused ? media.play().catch(()=>{}) : media.pause(); }
-function nextRecording(){ if (!queue.length || storyMode) return; load(qi < queue.length - 1 ? qi + 1 : 0); }
+function nextRecording(){ if (!queue.length || storyMode) return media.pause(); load(qi < queue.length - 1 ? qi + 1 : 0); }
 function next(){
   const p = queue[qi]; if (!p) return toggle();
   const nm = p.moments.find(m => m.t > media.currentTime + 1);
   if (nm) { media.currentTime = nm.t; if (media.paused) media.play().catch(()=>{}); return; }
+  if (storyMode) { if (qi < queue.length - 1) load(qi + 1); return; }
   nextRecording();
 }
 function prev(){
@@ -422,39 +352,38 @@ function ended(){ if (storyMode) { mark(); return; } if (sleepAt === 'end') { st
 function mark(){
   const on = !media.paused && qi >= 0;
   $('set').classList.toggle('on', on);
-  [$('kPlay'), $('pPlay')].forEach(b => { b.textContent = on ? '❚❚' : '▶'; b.setAttribute('aria-label', on ? 'Pause' : 'Play'); });
-  if (qi < 0) $('npTitle').textContent = 'Press play to tune in';
-  renderNew(); renderAll(); renderStories();
+  [$('kPlay'), $('pPlay'), $('nPlay')].forEach(b => { b.textContent = on ? '❚❚' : '▶'; b.setAttribute('aria-label', on ? 'Pause' : 'Play'); });
+  if (!$('vPage').hidden) renderPage(location.hash.slice(1));
 }
 function stopSleep(){ sleepAt = 0; $('sleepSel').value = '0'; $('sleepNote').textContent = ''; }
+function openNow(){ if (qi < 0) return; $('now').hidden = false; document.body.style.overflow = 'hidden'; $('nClose').focus(); }
+function closeNow(){ $('now').hidden = true; document.body.style.overflow = ''; }
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-pt],[data-st],[data-play],[data-story],[data-t],#kidF .f,#typeF .f');
+  const t = e.target.closest('[data-play],[data-st],[data-t],[data-person]');
   if (!t) return;
-  if (t.dataset.pt !== undefined) return playAt(t.dataset.pid, +t.dataset.pt);
+  if (t.dataset.play) { $('mega').hidden = true; $('browseBtn').setAttribute('aria-expanded','false'); return playFrom(t.dataset.play, t.dataset.from); }
   if (t.dataset.st) return tune(+t.dataset.st);
-  if (t.dataset.play) return playOne(t.dataset.play);
-  if (t.dataset.story) return playStory(t.dataset.story);
-  if (t.dataset.t) { media.currentTime = +t.dataset.t; if (media.paused) media.play().catch(()=>{}); return; }
-  if (t.closest('#kidF')) kidFilter = t.dataset.v; else typeFilter = t.dataset.v;
-  t.parentElement.querySelectorAll('.f').forEach(b => b.setAttribute('aria-pressed', String(b === t)));
-  renderAll();
+  if (t.dataset.person) { setQueue(byPerson(t.dataset.person), kidMap[t.dataset.person].name); load(0); return openNow(); }
+  if (t.dataset.t) { media.currentTime = +t.dataset.t; if (media.paused) media.play().catch(()=>{}); }
 });
-document.addEventListener('toggle', e => { const d = e.target; if (!d.classList || !d.classList.contains('trk')) return; const id = d.dataset.id; if (d.open) { openSet.add(id); closedSet.delete(id); } else { openSet.delete(id); closedSet.add(id); } }, true);
-$('kPlay').addEventListener('click', toggle);
-$('pPlay').addEventListener('click', toggle);
-$('kBack').addEventListener('click', prev);
-$('kNext').addEventListener('click', () => qi < 0 ? toggle() : next());
-function closeWatch(){ if (!$('screen').classList.contains('open')) return; $('screen').classList.remove('open'); if (vid.src) { media.currentTime = vid.currentTime; vid.pause(); media.play().catch(()=>{}); } }
-$('watchBtn').addEventListener('click', () => { const p = queue[qi]; if (!p) return; vid.src = p.file; vid.currentTime = media.currentTime; media.pause(); $('screen').classList.add('open'); vid.play().catch(()=>{}); $('closeScreen').focus(); });
-$('closeScreen').addEventListener('click', closeWatch);
+$('browseBtn').addEventListener('click', () => { const open = $('mega').hidden; $('mega').hidden = !open; $('browseBtn').setAttribute('aria-expanded', String(open)); });
+document.addEventListener('click', e => { if (!$('mega').hidden && !e.target.closest('#mega,#browseBtn')) { $('mega').hidden = true; $('browseBtn').setAttribute('aria-expanded','false'); } });
+window.addEventListener('hashchange', route);
+$('npBtn').addEventListener('click', () => qi < 0 ? toggle() : openNow());
+$('pOpen').addEventListener('click', openNow);
+$('nClose').addEventListener('click', closeNow);
+$('nMoreFrom').addEventListener('click', e => { closeNow(); location.hash = e.currentTarget.dataset.go; });
+$('kPlay').addEventListener('click', toggle); $('pPlay').addEventListener('click', toggle); $('nPlay').addEventListener('click', toggle);
+$('kBack').addEventListener('click', prev); $('nPrev').addEventListener('click', prev);
+$('kNext').addEventListener('click', () => qi < 0 ? toggle() : next()); $('nNext').addEventListener('click', next);
 const canCast = media.remote && typeof media.remote.prompt === 'function', canAir = typeof media.webkitShowPlaybackTargetPicker === 'function';
 if (canCast) { try { media.remote.watchAvailability(a => $('speakBtn').hidden = !a).catch(() => $('speakBtn').hidden = false); } catch(e){ $('speakBtn').hidden = false; } }
-if (canAir) { media.addEventListener('webkitplaybacktargetavailabilitychanged', e => $('speakBtn').hidden = e.availability !== 'available'); }
+if (canAir) media.addEventListener('webkitplaybacktargetavailabilitychanged', e => $('speakBtn').hidden = e.availability !== 'available');
 $('speakBtn').addEventListener('click', () => { try { canAir ? media.webkitShowPlaybackTargetPicker() : media.remote.prompt().catch(()=>{}); } catch(e){} });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeWatch();
-  if (e.code === 'Space' && qi >= 0 && !e.target.closest('button,input,select,a')) { e.preventDefault(); toggle(); }
+  if (e.key === 'Escape') { if (!$('now').hidden) closeNow(); else { $('mega').hidden = true; $('browseBtn').setAttribute('aria-expanded','false'); } }
+  if (e.code === 'Space' && qi >= 0 && !e.target.closest('button,input,select,a,summary')) { e.preventDefault(); toggle(); }
 });
 $('sleepSel').addEventListener('change', e => {
   const v = e.target.value;
@@ -466,30 +395,25 @@ $('sleepSel').addEventListener('change', e => {
 media.addEventListener('play', mark);
 media.addEventListener('pause', mark);
 media.addEventListener('ended', () => { const p = queue[qi]; if (p) { heard[p.id] = true; delete pos[p.id]; store.set('heard', heard); store.set('pos', pos); } ended(); });
-media.addEventListener('loadedmetadata', () => $('pDur').textContent = fmt(media.duration));
-let seeking = false, lastSave = 0;
+media.addEventListener('loadedmetadata', () => $('nDur').textContent = fmt(media.duration));
 media.addEventListener('timeupdate', () => {
   if (typeof sleepAt === 'number' && sleepAt && Date.now() > sleepAt) { stopSleep(); media.pause(); }
-  const p = queue[qi];
-  if (p && Date.now() - lastSave > 4000) { pos[p.id] = media.currentTime; store.set('pos', pos); lastSave = Date.now();
+  const p = queue[qi]; if (!p) return;
+  if (Date.now() - lastSave > 4000) { pos[p.id] = media.currentTime; store.set('pos', pos); lastSave = Date.now();
     try { if (media.duration) navigator.mediaSession.setPositionState({duration:media.duration, position:Math.min(media.currentTime, media.duration), playbackRate:1}); } catch(e){} }
-  if (p) document.querySelectorAll('.tk').forEach(b => { const ts = p.moments.map(m => m.t); const k = ts.reduce((a, x, j) => media.currentTime >= x ? j : a, 0); b.classList.toggle('here', b.dataset.pid === p.id && +b.dataset.pt === ts[k]); });
-  if (p) document.querySelectorAll('.mo').forEach((b, i, all) => b.classList.toggle('here', media.currentTime >= +b.dataset.t && (i === all.length - 1 || media.currentTime < +all[i+1].dataset.t)));
+  document.querySelectorAll('.mo').forEach((b, i, all) => b.classList.toggle('here', media.currentTime >= +b.dataset.t && (i === all.length - 1 || media.currentTime < +all[i+1].dataset.t)));
   if (seeking || !media.duration) return;
   const v = media.currentTime / media.duration * 1000;
-  $('pSeek').value = v; $('pSeek').style.setProperty('--p', v/10 + '%');
-  $('pCur').textContent = fmt(media.currentTime);
+  $('nSeek').value = v; $('nSeek').style.setProperty('--p', v/10 + '%');
+  $('nCur').textContent = fmt(media.currentTime);
 });
-$('pSeek').addEventListener('input', e => { seeking = true; e.target.style.setProperty('--p', e.target.value/10 + '%'); $('pCur').textContent = fmt(e.target.value/1000 * (media.duration||0)); });
-$('pSeek').addEventListener('change', e => { if (media.duration) media.currentTime = e.target.value/1000 * media.duration; seeking = false; });
+$('nSeek').addEventListener('input', e => { seeking = true; e.target.style.setProperty('--p', e.target.value/10 + '%'); $('nCur').textContent = fmt(e.target.value/1000 * (media.duration||0)); });
+$('nSeek').addEventListener('change', e => { if (media.duration) media.currentTime = e.target.value/1000 * media.duration; seeking = false; });
 if ('mediaSession' in navigator) {
-  navigator.mediaSession.setActionHandler('play', toggle);
-  navigator.mediaSession.setActionHandler('pause', toggle);
-  navigator.mediaSession.setActionHandler('nexttrack', next);
   const h = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch(e){} };
+  h('play', toggle); h('pause', toggle); h('nexttrack', next); h('previoustrack', prev);
   h('seekbackward', () => media.currentTime = Math.max(0, media.currentTime - 15));
   h('seekforward', () => media.currentTime = Math.min(media.duration || 0, media.currentTime + 15));
-  h('previoustrack', prev);
   h('seekto', d => { media.currentTime = d.seekTime; });
 }
 init();
