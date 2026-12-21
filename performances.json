@@ -586,14 +586,16 @@
     {
       "id": "lonesome-2021",
       "title": "Lonesome",
-      "kids": [],
+      "kids": [
+        "stella"
+      ],
       "type": "home",
       "date": "2021-03-20",
-      "grade": "Who's playing: to confirm",
+      "grade": "Stella",
       "place": "At home",
       "media": "audio",
       "file": "media/lonesome-2021.mp3",
-      "note": "A Saturday morning in March 2021. Who's playing is still to confirm.",
+      "note": "Stella singing Lonesome, a Saturday morning in March 2021.",
       "sharedBy": "Jim, from the family's Google Drive",
       "moments": [],
       "cover": "media/cover-keys.jpg"
