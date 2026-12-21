@@ -1,0 +1,1224 @@
+{
+  "site": {
+    "name": "Grandkids FM",
+    "family": "Garrity",
+    "welcome": "Good evening, Mom and Dad",
+    "tagline": "Jack, Stella and Tommy, on the radio whenever you like. Every concert, recital, song and poem, from kindergarten to now. Just tune in and let it play.",
+    "contact": "Jim and Megan",
+    "listener": "Grandmama and Grand"
+  },
+  "kids": [
+    {
+      "id": "jack",
+      "name": "Jack",
+      "instrument": "",
+      "color": "#b5473a",
+      "photo": ""
+    },
+    {
+      "id": "stella",
+      "name": "Stella",
+      "instrument": "",
+      "color": "#2f6f73",
+      "photo": ""
+    },
+    {
+      "id": "tommy",
+      "name": "Tommy",
+      "instrument": "",
+      "color": "#c78a1e",
+      "photo": ""
+    },
+    {
+      "id": "megan",
+      "name": "Megan",
+      "instrument": "",
+      "color": "#7a4d9c",
+      "photo": ""
+    },
+    {
+      "id": "jimmy-paul",
+      "name": "Jimmy & Paul",
+      "short": "J & P",
+      "instrument": "",
+      "color": "#3f6e3a",
+      "photo": ""
+    },
+    {
+      "id": "juniper",
+      "name": "Juniper",
+      "instrument": "",
+      "color": "#c0577f",
+      "photo": ""
+    },
+    {
+      "id": "jimmy-kent",
+      "name": "Jimmy & Kent",
+      "short": "J & K",
+      "instrument": "",
+      "color": "#4a5f8a",
+      "photo": ""
+    }
+  ],
+  "types": [
+    {
+      "id": "concert",
+      "label": "Concerts"
+    },
+    {
+      "id": "recital",
+      "label": "Recitals"
+    },
+    {
+      "id": "home",
+      "label": "Living room sessions"
+    },
+    {
+      "id": "original",
+      "label": "Songs they wrote"
+    },
+    {
+      "id": "reading",
+      "label": "Poems and readings"
+    },
+    {
+      "id": "jam",
+      "label": "Jams and practice"
+    }
+  ],
+  "performances": [
+    {
+      "id": "tms-winter-2026",
+      "title": "Tuckahoe Middle Winter Band Concert",
+      "kids": [
+        "tommy"
+      ],
+      "type": "concert",
+      "date": "2026-12-16",
+      "grade": "Tommy, Beginning Band",
+      "place": "Tuckahoe Middle School",
+      "media": "audio",
+      "file": "media/2026-tms-winter-band-concert.mp3",
+      "note": "Tommy's Beginning Band at the TMS winter concert: Dreidel Spinning Top, The Good King and Jingle Bells (arranged by OSFABB).",
+      "sharedBy": "Jim",
+      "moments": [
+        {
+          "t": 0,
+          "label": "Dreidel Spinning Top"
+        },
+        {
+          "t": 42,
+          "label": "The Good King"
+        },
+        {
+          "t": 86,
+          "label": "Jingle Bells"
+        }
+      ]
+    },
+    {
+      "id": "juniper-this-is-the-day",
+      "title": "This Is the Day",
+      "kids": [
+        "juniper"
+      ],
+      "type": "home",
+      "date": "2026-12-14",
+      "grade": "Juniper",
+      "place": "Shared from a phone",
+      "media": "audio",
+      "file": "media/2026-juniper-this-is-the-day.mp3",
+      "note": "Juniper singing This Is the Day, a short and sweet one under a minute. Big sister to Rosemary. Recording date still to confirm.",
+      "sharedBy": "Jim",
+      "moments": []
+    },
+    {
+      "id": "freeman-winter-2026",
+      "title": "Freeman High Winter Concert",
+      "kids": [
+        "jack",
+        "stella"
+      ],
+      "type": "concert",
+      "date": "2026-12-12",
+      "grade": "Jack and Stella's school",
+      "place": "Freeman High School",
+      "media": "audio",
+      "file": "media/2026-freeman-winter-concert.mp3",
+      "note": "The whole holiday concert, twelve pieces, ending with Sleigh Ride and its horse whinny. Concert date and who's playing in each piece are still to confirm.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": [
+        {
+          "t": 0,
+          "label": "Opening piece (title to confirm)"
+        },
+        {
+          "t": 299,
+          "label": "It's the Holiday Season"
+        },
+        {
+          "t": 475,
+          "label": "Celebration Tribalesque"
+        },
+        {
+          "t": 722,
+          "label": "Danse Carnivale"
+        },
+        {
+          "t": 954,
+          "label": "Elf"
+        },
+        {
+          "t": 1065,
+          "label": "Rudolph"
+        },
+        {
+          "t": 1245,
+          "label": "Troika"
+        },
+        {
+          "t": 1431,
+          "label": "Highland Holiday"
+        },
+        {
+          "t": 1594,
+          "label": "Bayou Breakdown"
+        },
+        {
+          "t": 1886,
+          "label": "Merry Christmas, Darling"
+        },
+        {
+          "t": 2093,
+          "label": "A Christmas Festival"
+        },
+        {
+          "t": 2500,
+          "label": "Sleigh Ride"
+        }
+      ]
+    },
+    {
+      "id": "stella-bass",
+      "title": "All About That Bass",
+      "kids": [
+        "stella"
+      ],
+      "type": "home",
+      "date": "2026-12-13",
+      "grade": "Stella at the keys",
+      "place": "At home",
+      "media": "audio",
+      "file": "media/stella-all-about-that-bass.mp3",
+      "note": "Stella at the keyboard, playing and singing just for fun. Recording date still to confirm.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": []
+    },
+    {
+      "id": "choir-2026",
+      "title": "School Choir Concert",
+      "kids": [],
+      "type": "concert",
+      "date": "2026-12-11",
+      "grade": "Who's singing: to confirm",
+      "place": "School choir concert",
+      "media": "audio",
+      "file": "media/school-choir-concert.mp3",
+      "note": "Six songs, from Carol of the Bells to Last Christmas. Date, school and singers are still to confirm.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": [
+        {
+          "t": 0,
+          "label": "Carol of the Bells"
+        },
+        {
+          "t": 46,
+          "label": "Shalom"
+        },
+        {
+          "t": 239,
+          "label": "If I Could Light a Candle"
+        },
+        {
+          "t": 438,
+          "label": "Brand New Day"
+        },
+        {
+          "t": 586,
+          "label": "Rudolph"
+        },
+        {
+          "t": 713,
+          "label": "Last Christmas"
+        }
+      ]
+    },
+    {
+      "id": "marching-2026",
+      "title": "Marching Band 2026",
+      "kids": [],
+      "type": "concert",
+      "date": "2026-10-15",
+      "grade": "Fall 2026 season",
+      "place": "On the field",
+      "media": "audio",
+      "file": "media/2026-marching-band.mp3",
+      "note": "Two pieces from this fall's marching season. Exact date and who's marching are still to confirm.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": [
+        {
+          "t": 0,
+          "label": "Part one"
+        },
+        {
+          "t": 190,
+          "label": "Part two"
+        }
+      ]
+    },
+    {
+      "id": "jack-pops-2025",
+      "title": "Jack in the Pops",
+      "kids": [
+        "jack"
+      ],
+      "type": "concert",
+      "date": "2025-11-11",
+      "grade": "Jack",
+      "place": "Pops concert",
+      "media": "audio",
+      "file": "media/2025-jack-in-the-pops.mp3",
+      "note": "Three pieces from the pops concert, Tuesday night, November 11, 2025.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": [
+        {
+          "t": 0,
+          "label": "First piece"
+        },
+        {
+          "t": 194,
+          "label": "Second piece"
+        },
+        {
+          "t": 388,
+          "label": "Third piece"
+        }
+      ]
+    },
+    {
+      "id": "megan-josie-2025",
+      "title": "Josie, at band practice",
+      "kids": [
+        "megan"
+      ],
+      "type": "jam",
+      "date": "2025-10-19",
+      "grade": "Megan's band",
+      "place": "Band practice",
+      "media": "audio",
+      "file": "media/2025-megan-band-josie.mp3",
+      "note": "Megan singing with her band at practice on a Sunday evening. A really good take.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": []
+    },
+    {
+      "id": "tms-jazz-2025",
+      "title": "Tuckahoe Middle Jazz Band",
+      "kids": [
+        "stella"
+      ],
+      "type": "concert",
+      "date": "2025-05-27",
+      "grade": "Stella, 8th grade",
+      "place": "Tuckahoe Middle School",
+      "media": "audio",
+      "file": "media/2025-tms-jazz-band.mp3",
+      "note": "Stella's jazz band concert, Tuesday evening, May 27, 2025, opening with a march.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": [
+        {
+          "t": 0,
+          "label": "March"
+        },
+        {
+          "t": 99,
+          "label": "Next tune"
+        },
+        {
+          "t": 235,
+          "label": "Next tune"
+        },
+        {
+          "t": 866,
+          "label": "Last tune"
+        }
+      ]
+    },
+    {
+      "id": "rosemarys-promise",
+      "title": "Rosemary's Promise",
+      "kids": [
+        "jimmy-paul"
+      ],
+      "type": "original",
+      "date": "2025-07-12",
+      "grade": "Jimmy and Paul",
+      "place": "Recorded together",
+      "media": "audio",
+      "file": "media/2025-jimmy-paul-rosemarys-promise.mp3",
+      "note": "Your boys, Jimmy and Paul, playing together on a Saturday morning in July 2025. Kept raw, chatter at the start and all.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": []
+    },
+    {
+      "id": "winter-2024",
+      "title": "Winter Concert, December 2024",
+      "kids": [
+        "jack"
+      ],
+      "type": "concert",
+      "date": "2024-12-13",
+      "grade": "Jack, 10th grade? to confirm",
+      "place": "Likely Freeman High School",
+      "media": "audio",
+      "file": "media/2024-winter-concert-dec13.mp3",
+      "note": "Ten pieces from Friday night, December 13, 2024. It sounds like the Freeman auditorium; school, players and piece names are still to confirm.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": [
+        {
+          "t": 0,
+          "label": "Piece 1"
+        },
+        {
+          "t": 275,
+          "label": "Piece 2"
+        },
+        {
+          "t": 541,
+          "label": "Piece 3"
+        },
+        {
+          "t": 856,
+          "label": "Piece 4"
+        },
+        {
+          "t": 993,
+          "label": "Piece 5"
+        },
+        {
+          "t": 1365,
+          "label": "Piece 6"
+        },
+        {
+          "t": 1572,
+          "label": "Piece 7"
+        },
+        {
+          "t": 2016,
+          "label": "Piece 8"
+        },
+        {
+          "t": 2338,
+          "label": "Piece 9"
+        },
+        {
+          "t": 2762,
+          "label": "Piece 10"
+        }
+      ]
+    },
+    {
+      "id": "tommy-orff-2024",
+      "title": "Orff Concert",
+      "kids": [
+        "tommy"
+      ],
+      "type": "concert",
+      "date": "2024-12-12",
+      "grade": "Tommy",
+      "place": "School music concert",
+      "media": "audio",
+      "file": "media/2024-tommy-orff-concert.mp3",
+      "note": "Tommy's Orff ensemble, Thursday evening, December 12, 2024: Trepak and Hop Hop Hop.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": [
+        {
+          "t": 0,
+          "label": "Trepak"
+        },
+        {
+          "t": 101,
+          "label": "Hop Hop Hop"
+        }
+      ]
+    },
+    {
+      "id": "holiday-dec12-2024",
+      "title": "Holiday Concert, December 12, 2024",
+      "kids": [],
+      "type": "concert",
+      "date": "2024-12-12",
+      "grade": "Who's performing: to confirm",
+      "place": "To confirm",
+      "media": "audio",
+      "file": "media/2024-holiday-concert-dec12.mp3",
+      "note": "Snow Angels and Saints Hallelujah, recorded about an hour after Tommy's Orff concert. Who's performing is still to confirm.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": [
+        {
+          "t": 0,
+          "label": "Snow Angels"
+        },
+        {
+          "t": 227,
+          "label": "Saints Hallelujah"
+        }
+      ]
+    },
+    {
+      "id": "recorder-2025",
+      "title": "Recorder Concert",
+      "kids": [],
+      "type": "concert",
+      "date": "2025-05-22",
+      "grade": "Who's playing: to confirm",
+      "place": "School recorder concert",
+      "media": "audio",
+      "file": "media/2025-recorder-concert.mp3",
+      "note": "Four recorder numbers from Thursday evening, May 22, 2025, ending with Call Me Maybe.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": [
+        {
+          "t": 0,
+          "label": "Nacho Mama"
+        },
+        {
+          "t": 92,
+          "label": "Hot Cross Buns rap"
+        },
+        {
+          "t": 167,
+          "label": "Chichi Chacha"
+        },
+        {
+          "t": 282,
+          "label": "Call Me Maybe"
+        }
+      ]
+    },
+    {
+      "id": "summer-2024",
+      "title": "Summer Session, July 2024",
+      "kids": [],
+      "type": "jam",
+      "date": "2024-07-11",
+      "grade": "Who's playing: to confirm",
+      "place": "To confirm",
+      "media": "audio",
+      "file": "media/2024-summer-session.mp3",
+      "note": "Four songs from one afternoon, July 11, 2024: Viva la Vida, Yellow Submarine, Yellow and Gonna Be Alright.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": [
+        {
+          "t": 0,
+          "label": "Viva la Vida"
+        },
+        {
+          "t": 216,
+          "label": "Yellow Submarine"
+        },
+        {
+          "t": 394,
+          "label": "Yellow"
+        },
+        {
+          "t": 660,
+          "label": "Gonna Be Alright"
+        }
+      ]
+    },
+    {
+      "id": "stella-bday-2024",
+      "title": "Hey Dad, Happy Birthday",
+      "kids": [
+        "stella"
+      ],
+      "type": "home",
+      "date": "2024-08-30",
+      "grade": "Stella",
+      "place": "At home",
+      "media": "audio",
+      "file": "media/2024-stella-happy-birthday-dad-remix.mp3",
+      "note": "Stella's birthday song for her dad, recorded the morning of August 30, 2024.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": []
+    },
+    {
+      "id": "you-2020",
+      "title": "You (With Your Flowers in Your Hair)",
+      "kids": [],
+      "type": "home",
+      "date": "2020-12-25",
+      "grade": "Who's playing: to confirm",
+      "place": "At home, Christmas Day",
+      "media": "audio",
+      "file": "media/you-2020.mp3",
+      "note": "Recorded Christmas Day 2020. Who's playing is still to confirm.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": []
+    },
+    {
+      "id": "lonesome-2021",
+      "title": "Lonesome",
+      "kids": [],
+      "type": "home",
+      "date": "2021-03-20",
+      "grade": "Who's playing: to confirm",
+      "place": "At home",
+      "media": "audio",
+      "file": "media/lonesome-2021.mp3",
+      "note": "A Saturday morning in March 2021. Who's playing is still to confirm.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": []
+    },
+    {
+      "id": "stella-on-the-table-2021",
+      "title": "On the Table",
+      "kids": [
+        "stella"
+      ],
+      "type": "original",
+      "date": "2021-05-22",
+      "grade": "Stella wrote it, Tommy named it",
+      "place": "At home",
+      "media": "audio",
+      "file": "media/stella-on-the-table-2021.mp3",
+      "note": "A song Stella wrote, with a title from Tommy. Saturday morning, May 22, 2021.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": []
+    },
+    {
+      "id": "stella-sugar-snap-peas-2022",
+      "title": "Sugar Snap Peas",
+      "kids": [
+        "stella"
+      ],
+      "type": "home",
+      "date": "2022-06-09",
+      "grade": "Stella",
+      "place": "At home",
+      "media": "audio",
+      "file": "media/stella-sugar-snap-peas-2022.mp3",
+      "note": "Stella, on a June morning in 2022.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": []
+    },
+    {
+      "id": "stella-walking-on-water-2022",
+      "title": "Walking on Water (Here I Come, World)",
+      "kids": [
+        "stella"
+      ],
+      "type": "home",
+      "date": "2022-09-08",
+      "grade": "Stella",
+      "place": "At home",
+      "media": "audio",
+      "file": "media/stella-walking-on-water-2022.mp3",
+      "note": "A quick fourteen-second snippet from Stella, September 2022.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": []
+    },
+    {
+      "id": "jack-fall-concert-2022",
+      "title": "Fall Concert, November 2022",
+      "kids": [
+        "jack"
+      ],
+      "type": "concert",
+      "date": "2022-11-10",
+      "grade": "Jack",
+      "place": "School band concert",
+      "media": "audio",
+      "file": "media/jack-fall-concert-2022.mp3",
+      "note": "Jack's band, Thursday evening, November 10, 2022: Marches of the Armed Forces and Grateful Nation.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": [
+        {
+          "t": 0,
+          "label": "Marches of the Armed Forces"
+        },
+        {
+          "t": 251,
+          "label": "Grateful Nation"
+        }
+      ]
+    },
+    {
+      "id": "stella-winter-concert-2022",
+      "title": "Winter Concert, December 2022",
+      "kids": [
+        "stella"
+      ],
+      "type": "concert",
+      "date": "2022-12-05",
+      "grade": "Stella",
+      "place": "School winter concert",
+      "media": "audio",
+      "file": "media/stella-winter-concert-2022.mp3",
+      "note": "Stella's winter concert, Monday evening, December 5, 2022.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": [
+        {
+          "t": 0,
+          "label": "In the Bleak Midwinter"
+        },
+        {
+          "t": 147,
+          "label": "Santa Baby"
+        }
+      ]
+    },
+    {
+      "id": "tommy-holiday-concert-2022",
+      "title": "Holiday Concert, December 2022",
+      "kids": [
+        "tommy"
+      ],
+      "type": "concert",
+      "date": "2022-12-08",
+      "grade": "Tommy",
+      "place": "School holiday concert",
+      "media": "audio",
+      "file": "media/tommy-holiday-concert-2022.mp3",
+      "note": "Tommy's holiday concert, Thursday evening, December 8, 2022.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": [
+        {
+          "t": 0,
+          "label": "Snow"
+        },
+        {
+          "t": 116,
+          "label": "Rock the Christmas Scene"
+        },
+        {
+          "t": 275,
+          "label": "Gingerbread"
+        }
+      ]
+    },
+    {
+      "id": "megan-christmas-eve-2022",
+      "title": "Christmas Eve, 2022",
+      "kids": [
+        "megan"
+      ],
+      "type": "concert",
+      "date": "2022-12-24",
+      "grade": "Megan, with the church choir",
+      "place": "Christmas Eve service",
+      "media": "audio",
+      "file": "media/megan-christmas-eve-2022.mp3",
+      "note": "Megan singing on Christmas Eve 2022.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": [
+        {
+          "t": 0,
+          "label": "Away in a Manger"
+        },
+        {
+          "t": 51,
+          "label": "Wonderful Child"
+        },
+        {
+          "t": 231,
+          "label": "Church choir"
+        }
+      ]
+    },
+    {
+      "id": "every-morning-2023",
+      "title": "Every Morning",
+      "kids": [],
+      "type": "home",
+      "date": "2023-01-09",
+      "grade": "Who's playing: to confirm",
+      "place": "At home",
+      "media": "audio",
+      "file": "media/every-morning-2023.mp3",
+      "note": "January 2023. Who's playing is still to confirm.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": []
+    },
+    {
+      "id": "love-me-not-2023",
+      "title": "Love Me, Love Me Not",
+      "kids": [],
+      "type": "home",
+      "date": "2023-03-28",
+      "grade": "Who's playing: to confirm",
+      "place": "At home",
+      "media": "audio",
+      "file": "media/love-me-not-2023.mp3",
+      "note": "March 2023. Who's playing is still to confirm.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": []
+    },
+    {
+      "id": "every-time-2023",
+      "title": "Every Time (Never Wanna Look Away)",
+      "kids": [],
+      "type": "home",
+      "date": "2023-04-18",
+      "grade": "Who's playing: to confirm",
+      "place": "At home",
+      "media": "audio",
+      "file": "media/every-time-2023.mp3",
+      "note": "April 2023. Who's playing is still to confirm.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": []
+    },
+    {
+      "id": "choral-concert-2023",
+      "title": "Spring Choral Concert, April 2023",
+      "kids": [],
+      "type": "concert",
+      "date": "2023-04-27",
+      "grade": "Who's singing: to confirm",
+      "place": "Choral concert",
+      "media": "audio",
+      "file": "media/choral-concert-2023.mp3",
+      "note": "Five songs from Thursday evening, April 27, 2023. Who's singing is still to confirm.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": [
+        {
+          "t": 0,
+          "label": "Wherever I Go"
+        },
+        {
+          "t": 77,
+          "label": "Get On Board"
+        },
+        {
+          "t": 207,
+          "label": "Someday"
+        },
+        {
+          "t": 399,
+          "label": "Rhythm of the Rain"
+        },
+        {
+          "t": 536,
+          "label": "Always Sing Your Song"
+        }
+      ]
+    },
+    {
+      "id": "jack-spring-band-2023",
+      "title": "Spring Band Concert, May 2023",
+      "kids": [
+        "jack"
+      ],
+      "type": "concert",
+      "date": "2023-05-24",
+      "grade": "Jack",
+      "place": "School band concert",
+      "media": "audio",
+      "file": "media/jack-spring-band-2023.mp3",
+      "note": "Jack's band, Wednesday evening, May 24, 2023, ending with YMCA and Let It Fly Now.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": [
+        {
+          "t": 0,
+          "label": "3 Peaks of Kilimanjaro"
+        },
+        {
+          "t": 212,
+          "label": "Excelsior"
+        },
+        {
+          "t": 351,
+          "label": "YMCA"
+        },
+        {
+          "t": 501,
+          "label": "Let It Fly Now"
+        }
+      ]
+    },
+    {
+      "id": "jimmy-kent-late-night-2023",
+      "title": "Late Night Session, May 2023",
+      "kids": [
+        "jimmy-kent"
+      ],
+      "type": "jam",
+      "date": "2023-05-26",
+      "grade": "Jimmy and Kent",
+      "place": "Late night",
+      "media": "audio",
+      "file": "media/jimmy-kent-late-night-2023.mp3",
+      "note": "Jimmy and Kent, late on a Friday night in May 2023: Must Be a Summer Day, then two takes of Calc and Chem.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": [
+        {
+          "t": 0,
+          "label": "Must Be a Summer Day"
+        },
+        {
+          "t": 72,
+          "label": "Calc and Chem, take 3"
+        },
+        {
+          "t": 259,
+          "label": "Calc and Chem, take 4"
+        }
+      ]
+    },
+    {
+      "id": "jimmy-kent-magical-melody-2023",
+      "title": "Magical Melody",
+      "kids": [
+        "jimmy-kent"
+      ],
+      "type": "jam",
+      "date": "2023-07-25",
+      "grade": "Jimmy and Kent",
+      "place": "Summer 2023",
+      "media": "audio",
+      "file": "media/jimmy-kent-magical-melody-2023.mp3",
+      "note": "Jimmy and Kent, July 2023.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": []
+    },
+    {
+      "id": "jimmy-kent-carry-me-home-2023",
+      "title": "Carry Me Home",
+      "kids": [
+        "jimmy-kent"
+      ],
+      "type": "jam",
+      "date": "2023-08-31",
+      "grade": "Jimmy and Kent",
+      "place": "Summer 2023",
+      "media": "audio",
+      "file": "media/jimmy-kent-carry-me-home-2023.mp3",
+      "note": "Jimmy and Kent, the last day of August 2023.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": []
+    },
+    {
+      "id": "jack-holiday-concert-2023",
+      "title": "Holiday Concert, December 2023",
+      "kids": [
+        "jack"
+      ],
+      "type": "concert",
+      "date": "2023-12-13",
+      "grade": "Jack",
+      "place": "School holiday concert",
+      "media": "audio",
+      "file": "media/jack-holiday-concert-2023.mp3",
+      "note": "Jack's holiday concert, Wednesday evening, December 13, 2023.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": [
+        {
+          "t": 0,
+          "label": "Jingle Bells"
+        },
+        {
+          "t": 97,
+          "label": "Hanukkah Is Here"
+        },
+        {
+          "t": 260,
+          "label": "I Wanna Wish You a Merry Christmas"
+        },
+        {
+          "t": 409,
+          "label": "I'll Be Home for Christmas"
+        }
+      ]
+    },
+    {
+      "id": "tommy-maybeury-2023",
+      "title": "Maybeury Elementary Winter Concert",
+      "kids": [
+        "tommy"
+      ],
+      "type": "concert",
+      "date": "2023-12-14",
+      "grade": "Tommy",
+      "place": "Maybeury Elementary",
+      "media": "audio",
+      "file": "media/tommy-maybeury-2023.mp3",
+      "note": "Tommy's concert at Maybeury Elementary, Thursday evening, December 14, 2023. Eight songs; their names are still to fill in.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": [
+        {
+          "t": 0,
+          "label": "Piece 1"
+        },
+        {
+          "t": 101,
+          "label": "Piece 2"
+        },
+        {
+          "t": 216,
+          "label": "Piece 3"
+        },
+        {
+          "t": 370,
+          "label": "Piece 4"
+        },
+        {
+          "t": 514,
+          "label": "Piece 5"
+        },
+        {
+          "t": 684,
+          "label": "Piece 6"
+        },
+        {
+          "t": 841,
+          "label": "Piece 7"
+        },
+        {
+          "t": 961,
+          "label": "Piece 8"
+        }
+      ]
+    },
+    {
+      "id": "stella-lovely-2023",
+      "title": "Lovely",
+      "kids": [
+        "stella"
+      ],
+      "type": "home",
+      "date": "2023-12-17",
+      "grade": "Stella",
+      "place": "At home",
+      "media": "audio",
+      "file": "media/stella-lovely-2023.mp3",
+      "note": "Stella's cover of Billie Eilish's Lovely, Sunday afternoon, December 17, 2023.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": []
+    },
+    {
+      "id": "megan-christmas-eve-2023",
+      "title": "Christmas Eve at West End Presbyterian, 2023",
+      "kids": [
+        "megan"
+      ],
+      "type": "concert",
+      "date": "2023-12-24",
+      "grade": "Megan",
+      "place": "West End Presbyterian Church",
+      "media": "audio",
+      "file": "media/megan-christmas-eve-2023.mp3",
+      "note": "Megan singing at the Christmas Eve service, December 24, 2023. Piece names are still to fill in.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": [
+        {
+          "t": 0,
+          "label": "Piece 1"
+        },
+        {
+          "t": 125,
+          "label": "Piece 2"
+        },
+        {
+          "t": 289,
+          "label": "Piece 3"
+        },
+        {
+          "t": 562,
+          "label": "Piece 4"
+        },
+        {
+          "t": 732,
+          "label": "Piece 5"
+        }
+      ]
+    },
+    {
+      "id": "megan-born-in-bethlehem-2023",
+      "title": "Born in Bethlehem",
+      "kids": [
+        "megan"
+      ],
+      "type": "concert",
+      "date": "2023-12-24",
+      "grade": "Megan",
+      "place": "Christmas Eve, 2023",
+      "media": "audio",
+      "file": "media/megan-born-in-bethlehem-2023.mp3",
+      "note": "A twelve-minute Christmas Eve piece from 2023. The phone saved it December 26; exact date to confirm.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": []
+    },
+    {
+      "id": "jack-all-district-2024",
+      "title": "All-District Band, January 2024",
+      "kids": [
+        "jack"
+      ],
+      "type": "concert",
+      "date": "2024-01-20",
+      "grade": "Jack",
+      "place": "All-District Band",
+      "media": "audio",
+      "file": "media/jack-all-district-2024.mp3",
+      "note": "Jack with the All-District Band, Saturday afternoon, January 20, 2024. Piece names are still to fill in.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": [
+        {
+          "t": 0,
+          "label": "Piece 1"
+        },
+        {
+          "t": 111,
+          "label": "Piece 2"
+        },
+        {
+          "t": 279,
+          "label": "Piece 3"
+        },
+        {
+          "t": 402,
+          "label": "Piece 4"
+        }
+      ]
+    },
+    {
+      "id": "stella-spring-concert-2024",
+      "title": "Spring Band Concert, May 2024",
+      "kids": [
+        "stella"
+      ],
+      "type": "concert",
+      "date": "2024-05-22",
+      "grade": "Stella",
+      "place": "Tuckahoe Middle School",
+      "media": "audio",
+      "file": "media/stella-spring-concert-2024.mp3",
+      "note": "The whole spring band night, Wednesday, May 22, 2024: the 6th-grade band, the intermediate band, then the TMS jazz band.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": [
+        {
+          "t": 0,
+          "label": "Jurassic Park (6th-grade band)"
+        },
+        {
+          "t": 201,
+          "label": "Acropolis (6th-grade band)"
+        },
+        {
+          "t": 340,
+          "label": "Antagonist (intermediate band)"
+        },
+        {
+          "t": 449,
+          "label": "Ancient Moon"
+        },
+        {
+          "t": 645,
+          "label": "Dance of the Thunderbolts"
+        },
+        {
+          "t": 810,
+          "label": "Low Rider (jazz band)"
+        },
+        {
+          "t": 1081,
+          "label": "Seven Nation Army (jazz band)"
+        }
+      ]
+    },
+    {
+      "id": "vbs-2024",
+      "title": "Vacation Bible School, June 2024",
+      "kids": [
+        "megan"
+      ],
+      "type": "concert",
+      "date": "2024-06-20",
+      "grade": "Megan and Jimmy",
+      "place": "Vacation Bible School",
+      "media": "audio",
+      "file": "media/vbs-2024.mp3",
+      "note": "Megan and Jimmy leading the songs at VBS, Thursday evening, June 20, 2024.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": [
+        {
+          "t": 0,
+          "label": "Light of Mine"
+        },
+        {
+          "t": 55,
+          "label": "Jesus Loves Me"
+        },
+        {
+          "t": 504,
+          "label": "This Little Light of Mine"
+        },
+        {
+          "t": 654,
+          "label": "One more song"
+        }
+      ]
+    },
+    {
+      "id": "vbs-more",
+      "title": "Vacation Bible School, more songs",
+      "kids": [
+        "megan"
+      ],
+      "type": "concert",
+      "date": "2024-06-19",
+      "grade": "Megan and Jimmy",
+      "place": "Vacation Bible School",
+      "media": "audio",
+      "file": "media/vbs-more.mp3",
+      "note": "Ten more minutes of VBS singing with Megan and Jimmy. Which year and night is still to confirm.",
+      "sharedBy": "Jim, from the family's Google Drive",
+      "moments": []
+    }
+  ],
+  "stories": [
+    {
+      "id": "story-grandma-helen",
+      "title": "Grandma Helen",
+      "teller": "Uncle Jim Garrity",
+      "file": "media/stories/uncle-jim-grandma-helen.mp3",
+      "seconds": 93,
+      "note": "Uncle Jim remembers Grandma Helen."
+    },
+    {
+      "id": "story-graduation-helen",
+      "title": "Graduation, and Helen's passing",
+      "teller": "Uncle Jim Garrity",
+      "file": "media/stories/uncle-jim-graduation-and-helen.mp3",
+      "seconds": 201,
+      "note": "Uncle Jim on his graduation, and the time Helen passed."
+    },
+    {
+      "id": "story-korean-riots",
+      "title": "The Korean riots, and Ed Garrity",
+      "teller": "Uncle Jim Garrity",
+      "file": "media/stories/uncle-jim-korean-riots-and-ed-garrity.mp3",
+      "seconds": 315,
+      "note": "Uncle Jim's stories from the Korean riots, and about Ed Garrity."
+    },
+    {
+      "id": "story-woodstock",
+      "title": "The Woodstock concert",
+      "teller": "Uncle Jim Garrity",
+      "file": "media/stories/uncle-jim-woodstock.mp3",
+      "seconds": 63,
+      "note": "Uncle Jim on the Woodstock concert."
+    }
+  ]
+}
