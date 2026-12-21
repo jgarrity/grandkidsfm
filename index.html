@@ -115,6 +115,9 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .st i{width:14px;height:14px;border-radius:50%;background:var(--c,var(--soft))}
 .st[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
 .sleep{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;font-size:16px;color:var(--soft)}
+.multi{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+.pickrow{margin-top:14px}
+.multi input{width:22px;height:22px;accent-color:var(--red);margin:0}
 .sleep select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 @media(max-width:860px){.hero{min-height:0}.hero .wrap{grid-template-columns:1fr}.radio{order:-1}}
 @media(max-width:480px){.face{grid-template-columns:1fr}.grille{min-height:0;padding:14px 0}.grille i{width:26%}.np b{font-size:18px}}
@@ -125,6 +128,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
       <p class="hi" id="hi">Radio for Grandmama &amp; Grandpapa</p>
       <h1 id="welcome">Good evening, Mom and Dad</h1>
       <ul class="stations" id="stations" aria-label="Stations"></ul>
+      <div class="pickrow"><label class="multi"><input type="checkbox" id="multiChk"> Pick more than one</label></div>
       <div class="sleep"><label for="sleepSel">Turn off after</label>
         <select id="sleepSel"><option value="0">Keep playing</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option><option value="end">This recording ends</option></select>
         <span id="sleepNote"></span></div>
@@ -242,7 +246,7 @@ const store = { get(k, f){ try { return JSON.parse(localStorage.getItem('encore.
                 set(k, v){ try { localStorage.setItem('encore.'+k, JSON.stringify(v)); } catch(e){} } };
 const media = $('media');
 const ART = [{src: new URL('cover.png', location.href).href, sizes:'512x512', type:'image/png'}];
-let D, kidMap = {}, stations = [], station = 0, queue = [], qi = -1, qLabel = 'Everyone', storyMode = false, sleepAt = 0, seeking = false, lastSave = 0;
+let picks = new Set(), D, kidMap = {}, stations = [], station = 0, queue = [], qi = -1, qLabel = 'Everyone', storyMode = false, sleepAt = 0, seeking = false, lastSave = 0;
 const pos = store.get('pos', {}), heard = store.get('heard', {});
 
 const andJoin = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' & ' + a[a.length - 1];
@@ -271,7 +275,7 @@ async function init(){
   $('welcome').textContent = (h >= 21 || h < 5) ? `Still up, ${who}?` : (h < 12 ? 'Good morning, ' : h < 17 ? 'Good afternoon, ' : 'Good evening, ') + who;
   const recent = p => (new Date() - pd(p.date)) / 864e5 < 365;
   stations = [{label:'Everyone', sub:'everyone, newest first', list:() => D.performances}]
-    .concat(D.kids.filter(k => !k.guest).map(k => ({label:k.name, color:k.color, sub:k.name + ', newest first', list:() => byPerson(k.id)})))
+    .concat(D.kids.filter(k => !k.guest).map(k => ({pid:k.id, label:k.name, color:k.color, sub:k.name + ', newest first', list:() => byPerson(k.id)})))
     .concat([{label:'Just added', sub:'the past year', list:() => D.performances.filter(recent)},
              {label:'Way back', sub:'from the very beginning', list:() => [...D.performances].reverse()}]);
   $('ticks').innerHTML = stations.map(() => '<span></span>').join('');
@@ -316,7 +320,7 @@ function placeNeedle(i){ $('needle').style.left = `calc(14px + (100% - 28px) * $
 function tune(i, play = true){
   const list = stations[i].list();
   if (!list.length) return;
-  station = i; storyMode = false; queue = list; qi = -1; qLabel = stations[i].label;
+  picks.clear(); station = i; storyMode = false; queue = list; qi = -1; qLabel = stations[i].label;
   placeNeedle(i);
   document.querySelectorAll('#ticks span').forEach((s,j) => s.classList.toggle('sel', j===i));
   $('tuned').textContent = qLabel;
@@ -396,7 +400,7 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-play],[data-st],[data-t],[data-person]');
   if (!t) return;
   if (t.dataset.play) { $('mega').hidden = true; $('browseBtn').setAttribute('aria-expanded','false'); closeFind(); return playFrom(t.dataset.play, t.dataset.from, t.dataset.at ? +t.dataset.at : null); }
-  if (t.dataset.st) return tune(+t.dataset.st);
+  if (t.dataset.st) { const i = +t.dataset.st; return (($('multiChk').checked || e.ctrlKey || e.metaKey) && stations[i].pid) ? togglePick(i) : tune(i); }
   if (t.dataset.person) { setQueue(byPerson(t.dataset.person), kidMap[t.dataset.person].name); load(0); return openNow(); }
   if (t.dataset.t) { media.currentTime = +t.dataset.t; if (media.paused) media.play().catch(()=>{}); }
 });
@@ -445,6 +449,23 @@ $('findIn').addEventListener('input', runFind);
 $('findIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('findIn').blur(); } });
 $('findClear').addEventListener('click', () => { $('findIn').value = ''; runFind(); $('findIn').focus(); });
 document.addEventListener('click', e => { if (!$('find').hidden && !e.target.closest('#find,#findBtn')) closeFind(); });
+/* ---- pick more than one ---- */
+function togglePick(i){
+  if (!picks.size && stations[station]?.pid && station !== i) picks.add(station);
+  picks.has(i) ? picks.delete(i) : picks.add(i);
+  if (!picks.size) return tune(0);
+  if (picks.size === 1) { const only = [...picks][0]; tune(only); picks.add(only); return; }
+  const idx = [...picks].sort((a, b) => a - b), ids = new Set(idx.map(j => stations[j].pid));
+  const list = D.performances.filter(p => p.kids.some(k => ids.has(k)));
+  const label = andJoin(idx.map(j => stations[j].label));
+  station = idx[0]; storyMode = false; queue = list; qi = -1; qLabel = label;
+  placeNeedle(idx[0]);
+  document.querySelectorAll('#ticks span').forEach((s, j) => s.classList.toggle('sel', picks.has(j)));
+  document.querySelectorAll('[data-st]').forEach(b => b.setAttribute('aria-pressed', String(picks.has(+b.dataset.st))));
+  $('tuned').textContent = label;
+  $('npSub').textContent = label + ', newest first';
+  load(0);
+}
 window.addEventListener('hashchange', route);
 $('npBtn').addEventListener('click', () => qi < 0 ? toggle() : openNow());
 $('pOpen').addEventListener('click', openNow);
