@@ -603,14 +603,16 @@
     {
       "id": "you-2020",
       "title": "You (With Your Flowers in Your Hair)",
-      "kids": [],
+      "kids": [
+        "stella"
+      ],
       "type": "home",
       "date": "2020-12-25",
-      "grade": "Who's playing: to confirm",
+      "grade": "Stella",
       "place": "At home, Christmas Day",
       "media": "audio",
       "file": "media/you-2020.mp3",
-      "note": "Recorded Christmas Day 2020. Who's playing is still to confirm.",
+      "note": "Stella, recorded Christmas Day 2020.",
       "sharedBy": "Jim, from the family's Google Drive",
       "moments": [],
       "cover": "media/cover-daffodils.jpg"
@@ -850,14 +852,16 @@
     {
       "id": "choral-concert-2023",
       "title": "Spring Choral Concert, April 2023",
-      "kids": [],
+      "kids": [
+        "tommy"
+      ],
       "type": "concert",
       "date": "2023-04-27",
-      "grade": "Who's singing: to confirm",
+      "grade": "Tommy",
       "place": "Choral concert",
       "media": "audio",
       "file": "media/choral-concert-2023.mp3",
-      "note": "Five songs from Thursday evening, April 27, 2023. Who's singing is still to confirm.",
+      "note": "Tommy's spring choral concert: five songs from Thursday evening, April 27, 2023.",
       "sharedBy": "Jim, from the family's Google Drive",
       "moments": [
         {
